@@ -1,19 +1,18 @@
-EUR/USD 1,08381. O que cada número quer dizer?
+Como ler uma cotação no forex e na B3? O mesmo preço, duas leituras.
 
-- EUR é a moeda base, a que você compra ou vende. USD é a moeda de cotação.
-- 1,08381 é quantos dólares valem 1 euro.
-- 1 pip é a quarta casa decimal (0,0001). Com iene, o pip é a segunda casa (0,01).
-- Um lote padrão são 100.000 unidades. No EUR/USD, cada pip vale US$ 10. Em 0,10 lote vale US$ 1. Em 0,01 vale US$ 0,10.
-- Spread é a diferença entre o preço de compra e o de venda. É custo.
+- Forex: EUR/USD 1,08381 são dólares por euro. O pip é a quarta casa (0,0001) e vale US$ 10 num lote padrão de 100.000 unidades.
+- B3: o mini dólar (WDO) está em 5.933,5, em reais por US$ 1.000. O tick é 0,5 ponto e cada ponto vale R$ 10 por contrato.
+- B3: o mini índice (WIN) está em 167.595 pontos. O tick é 5 pontos e cada ponto vale R$ 0,20 por contrato.
+- Forex não vence. Os futuros vencem: o WIN nos meses pares e o WDO todo mês.
 
-Exemplo com candles reais do EUR/USD: 0,56 lote, stop de 17,8 pips, risco de US$ 100. Um pip de spread custaria US$ 5,62, ou 5,6% do risco. Num stop de 89,2 pips, o mesmo spread pesaria 1,1%.
+Risco = pontos do stop × valor do ponto. Com 0,56 lote no EUR/USD e stop de 17,8 pips, o risco é de cerca de US$ 100. No WDO, 1 contrato com stop de 10 pontos arrisca R$ 100. No WIN, 1 contrato com stop de 100 pontos arrisca R$ 20.
 
-O spread de 1 pip é hipotético: o real varia por corretora, par e horário.
+Os stops dos exemplos e o spread de 1 pip são hipotéticos. Corretora e bolsa podem cobrar custos à parte.
 
 Salve este post.
 
-Fonte: TradingView, cotações de 02/12/2026.
+Fonte: TradingView, EUR/USD em 02/12/2026 e WDO e WIN em 19/11/2026. Especificações dos contratos: B3.
 
-Conteúdo educacional, sem recomendação de investimento. Operar cripto e forex envolve risco de perda total do capital.
+Conteúdo educacional, sem recomendação de investimento. Operar forex e contratos futuros envolve risco de perdas superiores ao valor investido.
 
-#forex #pip #lote #spread #trading
+#forex #b3 #minidolar #miniindice #trading
