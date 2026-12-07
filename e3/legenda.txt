@@ -1,8 +1,8 @@
 Como ler uma cotação no forex e na B3? O mesmo preço, duas leituras.
 
-- Forex: EUR/USD 1,08381 são dólares por euro. O pip é a quarta casa (0,0001) e vale US$ 10 num lote padrão de 100.000 unidades.
-- B3: o mini dólar (WDO) está em 5.933,5, em reais por US$ 1.000. O tick é 0,5 ponto e cada ponto vale R$ 10 por contrato.
-- B3: o mini índice (WIN) está em 167.595 pontos. O tick é 5 pontos e cada ponto vale R$ 0,20 por contrato.
+- Forex: EUR/USD 1,08684 são dólares por euro. O pip é a quarta casa (0,0001) e vale US$ 10 num lote padrão de 100.000 unidades.
+- B3: o mini dólar (WDO) está em 5.710,5, em reais por US$ 1.000. O tick é 0,5 ponto e cada ponto vale R$ 10 por contrato.
+- B3: o mini índice (WIN) está em 169.540 pontos. O tick é 5 pontos e cada ponto vale R$ 0,20 por contrato.
 - Forex não vence. Os futuros vencem: o WIN nos meses pares e o WDO todo mês.
 
 Risco = pontos do stop × valor do ponto. Com 0,56 lote no EUR/USD e stop de 17,8 pips, o risco é de cerca de US$ 100. No WDO, 1 contrato com stop de 10 pontos arrisca R$ 100. No WIN, 1 contrato com stop de 100 pontos arrisca R$ 20.
@@ -11,7 +11,7 @@ Os stops dos exemplos e o spread de 1 pip são hipotéticos. Corretora e bolsa p
 
 Salve este post.
 
-Fonte: TradingView, EUR/USD em 02/12/2026 e WDO e WIN em 19/11/2026. Especificações dos contratos: B3.
+Fonte: TradingView, EUR/USD, WDO e WIN em 07/12/2026 (B3 com atraso de 15 minutos). Especificações dos contratos: B3.
 
 Conteúdo educacional, sem recomendação de investimento. Operar forex e contratos futuros envolve risco de perdas superiores ao valor investido.
 
