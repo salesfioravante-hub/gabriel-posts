@@ -27,6 +27,16 @@ Status `agendado` na fila = o Gabriel já autorizou aquele post e existe um gati
 - "Pular": marcar `pulado`. "Trocar": propor outro post da reserva (carrosséis fora do calendário) e atualizar o `fila.csv`.
 
 
+## Ritmo semanal (em vigor desde 14/12/2026, aprovado pelo Gabriel)
+
+Motivo: relatório de 07/12 e 14/12, alcance mediano 54% a 74% abaixo da base de 764, com 4 de 5 posts abaixo do piso.
+
+1. Por semana: **1 carrossel medido (terça) + 1 reel (quinta), sempre às 19h30.** Não criar post extra na fila.
+2. Cortes de palestra e bastidores do Gabriel: **no máximo 2 por semana**, fora desse horário. Se passar disso, avisar no relatório de segunda.
+3. **Pelo menos 1 dos 2 posts medidos da semana leva CTA da BFR** (trilha nacional). Hoje a fila cumpre; conferir ao mexer nela. A meta de 30 contas até o fim de janeiro de 2027 está em 0.
+4. Gancho de dado nos primeiros 1 a 2 segundos dos reels. Ao preparar um reel, checar o primeiro segundo antes de pedir autorização.
+5. Medir de novo na segunda (relatório semanal). Se 3 ou mais posts da semana ficarem abaixo de 535 de alcance por 2 semanas seguidas com este ritmo, rever o formato, não só o volume.
+
 ## Checagem obrigatória antes de pedir autorização
 
 Nunca apresentar um post sem esta conferência, para não cometer gafes:
