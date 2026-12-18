@@ -26,7 +26,7 @@ Criado em 18/12/2026 (sexta). **Aprovado pelo Gabriel em 18/12/2026: 3 vídeos d
 - CTA da descrição: BFR (mini dólar é B3). Sem Tickmill neste vídeo.
 
 ### 2. ECONOMIA & POLÍTICA · Quarta 23/12 (antes do Natal)
-**"O que moveu o dólar, os juros e o petróleo em 2026. E o que olhar em 2027."**
+**"A semana que definiu o Brasil de 2027: juros, orçamento, impostos e dólar."** (redirecionado em 18/12 para o Brasil; roteiro em `docs/roteiro-video-2-brasil-2027.md`)
 - Títulos alternativos: "2026 em 5 gráficos: dólar, juros, Bolsa, petróleo e Bitcoin" · "Dólar e juros em 2027: o que o mercado está olhando"
 - **Gancho:** "Teve eleição, juro alto, guerra e petróleo oscilando. Em 2026 o dólar respondeu a quê, de verdade? Vou te mostrar em cinco gráficos."
 - **Estrutura:** 5 blocos (dólar, juros, Bolsa, petróleo/geopolítica, Bitcoin), cada um com "o que aconteceu → por que → o que olhar em 2027". Sem torcida política: só a transmissão para o preço.
@@ -36,7 +36,7 @@ Criado em 18/12/2026 (sexta). **Aprovado pelo Gabriel em 18/12/2026: 3 vídeos d
 - Sem parceiro (ou BFR, a seu critério).
 
 ### 3. IA PARA O TRADING · Sábado 26/12
-**"Usei IA para testar uma ideia de trade em 20 minutos. O que ela acertou e errou."**
+**"3 jeitos de usar IA no day trade (e 1 que vai te quebrar)."** (3 pontos pesquisados; roteiro em `docs/roteiro-video-3-ia-trade.md`)
 - Títulos alternativos: "IA no trading: do zero ao backtest em 20 minutos" · "Pedi para a IA testar minha estratégia. Olha o que aconteceu"
 - **Gancho:** "Em 20 minutos eu transformei uma ideia de trade em backtest, com IA. E mostro onde ela me enganaria se eu não conferisse."
 - **Estrutura (tela gravada):** ideia em frase → IA escreve o código (Pine) → roda no TradingView → leitura do resultado → **checklist do que conferir**: valor do ponto do contrato, rolagem do contrato contínuo, custos, tamanho da amostra, parâmetros "escolhidos a dedo".
