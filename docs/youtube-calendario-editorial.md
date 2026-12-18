@@ -1,6 +1,6 @@
 # Calendário editorial YouTube: Gabriel Fioravante
 
-Criado em 18/12/2026 (sexta). **Rascunho até você aprovar.** Nenhuma rotina automática foi criada.
+Criado em 18/12/2026 (sexta). **Aprovado pelo Gabriel em 18/12/2026: 3 vídeos da semana 21–27/12 e slots (terça, quarta, sábado).** As semanas seguintes seguem em rascunho e são confirmadas aos domingos. Nenhuma rotina automática foi criada.
 
 ## Regras
 - **3 vídeos por semana, um por pilar**: Trading · Economia & Política · IA para o trading.
