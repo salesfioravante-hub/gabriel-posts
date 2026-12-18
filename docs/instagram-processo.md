@@ -1,4 +1,4 @@
-# Instagram: reformatação voltada ao processo (proposta, 18/12/2026)
+# Instagram: reformatação voltada ao processo (APROVADA pelo Gabriel em 18/12/2026)
 
 **Ideia central:** parar de mostrar número na tela e passar a mostrar *como se faz*. Cada post responde "como eu faria isso?", com passos, regras e o que deu errado. O dado entra só como prova em 1 slide, não como protagonista.
 
