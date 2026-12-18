@@ -1,27 +1,27 @@
-# Backtests do mini dólar (WDO), 18/12/2026
+# Backtests do mini dólar (WDO), 18/12/2026, gráfico de 5 minutos, sem custos
 
-**Dados:** TradingView, `BMFBOVESPA:WDO1!` (contínuo, sem ajuste de rolagem), gráfico de 15 minutos, 03/11/2025 a 18/12/2026 (≈13 meses; o plano não permite histórico maior). 1 contrato, sempre zerado até 17h30. **Custos assumidos:** R$ 1,00 por contrato por lado + 1 tick (R$ 5) de derrapagem em ordens a mercado e de stop. Esses custos são suposição minha, não os da corretora do Gabriel: confirmar antes de publicar.
+**Dados:** TradingView, `BMFBOVESPA:WDO1!` (contínuo, sem ajuste de rolagem), **5 minutos**, de 10/08/2026 a 18/12/2026 (≈4 meses; é o máximo de 5 min que o plano do TradingView entrega). 1 contrato, zerado até 17h30. **Sem custos** (corretagem, taxas e derrapagem entram depois, no vídeo). Resultado = **bruto, antes dos custos**.
 
-| # | Sistema | Operações | Acerto | Fator de lucro | Resultado | Pior queda |
+| # | Sistema | Operações | Acerto | Fator de lucro | Resultado bruto | Pior queda |
 |---|---|---|---|---|---|---|
-| 1 | Rompimento da faixa de abertura (9h–9h30) | 271 | 42,8% | 0,76 | −R$ 6.528 | R$ 7.866 |
-| 2 | Pullback na média (EMA 21/50) | 328 | 41,5% | 0,91 | −R$ 2.012 | R$ 4.840 |
-| 3 | Reversão no desvio do VWAP (2 desvios) | 397 | 56,4% | 1,00 | +R$ 96 | R$ 4.265 |
-| 4 | Retorno do gap (≥ 0,15%) | 143 | 46,9% | 0,90 | −R$ 1.281 | R$ 2.728 |
-| 5 | Pivot Point (reversão em S1/R1, alvo no pivô) | 210 | 52,9% | 0,80 | −R$ 3.505 | R$ 5.893 |
+| 1 | Rompimento da faixa de abertura (9h–9h30) | 89 | 42,7% | 0,82 | −R$ 1.805 | R$ 3.585 |
+| 2 | Pullback na média (EMA 21/50) | 229 | 36,2% | 0,85 | −R$ 2.045 | R$ 3.445 |
+| 3 | **Reversão no desvio do VWAP (2 desvios)** | 206 | 49,5% | **1,37** | **+R$ 3.510** | **R$ 1.065** |
+| 4 | Retorno do gap (≥ 0,15%) | 49 | 44,9% | 0,68 | −R$ 1.530 | R$ 2.045 |
+| 5 | Pivot Point (reversão em S1/R1, alvo no pivô) | 66 | 53,0% | 0,87 | −R$ 820 | R$ 2.870 |
 
-**Sem custos (só VWAP e pullback, para medir o peso do custo):** VWAP +R$ 3.935 (fator 1,18); pullback +R$ 1.645 (fator 1,08).
+**VWAP por lado:** comprado +R$ 1.160 (fator 1,27); vendido +R$ 2.350 (fator 1,45).
 
-## Leitura
-- **Nenhum dos cinco sobrou depois dos custos.** O VWAP empata (R$ 96 em 397 operações, ou R$ 0,24 por operação).
-- **O custo come o sistema:** no VWAP, o custo foi ≈R$ 3.840 e levou o resultado de +R$ 3.935 para +R$ 96. Sistema de muitas operações, com ganho pequeno por operação, não sobrevive ao custo.
-- **Lado vendido ×comprado:** o VWAP e o gap vendidos ficaram positivos (VWAP +R$ 2.107, fator 1,17; gap +R$ 1.635, fator 1,26) e os comprados negativos. Com 13 meses e uma amostra pequena, isso pode ser só o comportamento do dólar no período. **Não é conclusão**; seria hipótese para testar fora da amostra.
-- **Pivot Point:** reprovado nesta forma (reversão em S1/R1). Existem outros usos (rompimento, pivô como filtro de contexto) que não testei.
+## Verificação cruzada (gráfico de 15 min, 03/11/2025 a 18/12/2026, ≈13 meses, sem custos)
+- VWAP: +R$ 3.935, fator 1,18, 397 operações. Segue positivo com amostra maior, mas o fator cai.
+- Pullback: +R$ 1.645, fator 1,08. Positivo em 15 min, negativo em 5 min: o resultado muda com o tempo gráfico.
 
-## Limites
-- 13 meses é pouco. Uma sequência de mercado pode explicar tudo.
-- Os parâmetros (EMA, desvio, limiares, alvos) foram escolhidos por mim, sem otimização. Otimizar para "achar um que funcione" aumentaria o risco de ajuste excessivo.
-- Contínuo sem ajuste de rolagem: dias de troca de vencimento podem distorcer (filtrei só o gap).
+## Leitura (honesta)
+- **Só o VWAP ficou positivo**, nos dois tempos gráficos, nos dois lados e com a menor queda. ORB, pullback, gap e Pivot ficaram negativos em 5 minutos.
+- **4 meses é amostra pequena.** O VWAP precisa de mais dados antes de qualquer promessa. O fator 1,37 é do período, não é garantia.
+- **O resultado é bruto.** No teste anterior (15 min), custos de R$ 1 por lado + 1 tick tiraram quase todo o lucro do VWAP. Ao inserir os custos no vídeo, o resultado muda muito: mostre isso.
+- Parâmetros escolhidos por mim, sem otimização (EMA 21/50, 2 desvios, stop 1,5 ATR, alvos fixos). Não otimizar até achar um que funcione: isso é ajuste excessivo.
+- Contínuo sem ajuste de rolagem: dias de troca de vencimento podem distorcer.
 - Backtest não prova resultado futuro.
 
-Códigos Pine nesta pasta (`s1` a `s5`). Cada um pode ser colado no TradingView.
+Códigos Pine nesta pasta (`s1` a `s5`), já com custo zerado. Cole no TradingView, escolha `BMFBOVESPA:WDO1!` em 5 minutos e ajuste Propriedades > Comissão/derrapagem para mostrar os custos.
