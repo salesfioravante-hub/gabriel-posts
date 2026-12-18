@@ -14,3 +14,10 @@ body{font-family:"Geist",system-ui,sans-serif;overflow:hidden;position:relative}
 .mark span{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:1;display:inline-flex;align-items:baseline}
 .mark span b{display:inline-block;width:.17em;height:.17em;background:currentColor;margin-left:.06em;font-size:1em}
 .abs{position:absolute}
+/* marca com foto: tamanho = font-size do .pm (em) */
+.pm{position:relative;overflow:hidden;background:#cfd6dc url(assets/gabriel-1200.png) center/cover no-repeat}
+.pm .band{position:absolute;left:0;right:0;bottom:0;height:.24em;background:var(--cobalt);color:var(--ice);display:flex;align-items:center;justify-content:center}
+.pm.on-ink .band{background:var(--cobalt)}
+.pm .band span{font-family:"Archivo",sans-serif;font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:1;font-size:.135em;display:inline-flex;align-items:baseline}
+.pm .band span b{display:inline-block;width:.17em;height:.17em;background:currentColor;margin-left:.06em}
+.pm.on-cobalt .band{background:var(--ice);color:var(--cobalt)}

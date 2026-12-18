@@ -48,3 +48,8 @@ Conteúdo educacional, sem recomendação de investimento. Operar contratos futu
 
 ## Padrão de título
 `[Número ou verbo] + [mercado/ferramenta] + [resultado ou pergunta]`. Exemplos: "4 sistemas de backtest no mini dólar: o que sobrou", "Como eu uso IA para testar uma ideia de trade em 20 minutos".
+
+## Marca com foto (18/12/2026)
+Avatar, logos claro/escuro e banner agora usam a foto de perfil do Gabriel com a faixa "GF." (classe `.pm` em `src/base.css`).
+- Foto-fonte: `src/assets/gabriel-1200.png` (fica fora do git, `.gitignore`). Origem: 200×200 px, então a foto sai macia em tamanhos grandes. Para o final, trocar por uma foto original em alta resolução e rodar `node render.js`.
+- Watermark, thumbnails, abertura, tela final, terço inferior e shorts seguem com o monograma "GF." (leitura em tamanho pequeno).
