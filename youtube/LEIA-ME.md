@@ -8,7 +8,7 @@ Arquivos prontos em `out/`, fontes editáveis em `src/` (HTML). Para gerar de no
 |---|---|---|
 | `avatar.png` | 800×800 | Foto do canal (YouTube corta em círculo; a marca já cabe) |
 | `banner.png` | 2560×1440 | Banner. Tudo importante está na área segura central de 1546×423 |
-| `watermark.png` | 300×300 | Marca d'água dos vídeos (Studio > Personalização > Marca) |
+| `watermark.png` | 150×150 | Marca d'água dos vídeos (Studio > Personalização > Marca) |
 | `logo-claro.png` / `logo-escuro.png` | 1600×480, transparente | Logo horizontal para fundo claro e escuro |
 | `thumb-cobalt.png`, `thumb-ice.png`, `thumb-ink.png` | 1280×720 | Modelos de miniatura. Texto à esquerda, o seu rosto à direita |
 | `abertura.png` | 1920×1080 | Cartela de abertura do vídeo |
