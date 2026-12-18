@@ -1,16 +1,18 @@
-# Calendário de processo, rascunho (18/12/2026)
+# Calendário de processo, rascunho v2 (18/12/2026)
 
-Ritmo: 1 carrossel de processo por semana (terça) + 1 reel de processo (quinta), 19h30. Rotinas automáticas **desligadas** até o Gabriel aprovar este calendário. Nada sai sem "Autorizo" no chat.
+Ritmo: 1 carrossel por semana (terça) + 1 reel (quinta), 19h30. Rotinas automáticas **desligadas** até o Gabriel aprovar. Nada sai sem "Autorizo" no chat.
 
-| Semana | Carrossel de processo | Reel (tela + voz) | CTA |
-|---|---|---|---|
-| 1 | 4 sistemas testados no mini dólar: o que sobrou | Mostrar 1 dos 4 rodando no gráfico | BFR |
-| 2 | Como eu faço um backtest do zero na plataforma | Passo a passo em 30 s | Tickmill ou BFR (1 só) |
-| 3 | Gestão de risco: o stop que sobrevive a 10 perdas seguidas | Simulação visual de uma sequência de perdas | BFR |
-| 4 | Rotina de pré-mercado em 15 minutos | A tela dele antes da abertura | Sala |
-| 5 | Como usar IA para testar uma ideia de trade | IA escrevendo e rodando o teste | BFR |
-| 6 | O que reprovou: 4 ideias que não valem a pena no mini índice | Um teste que falhou, ao vivo | BFR |
+**Dois pilares que se alternam:** *Processo* (como se testa e se opera) e *Economia e geopolítica* (o que move o preço, o ponto forte do Gabriel). Regra de ouro: todo post termina com o que ele **não** prova.
 
-Candidatos a sistema para a semana 1 (a validar com o Gabriel e com teste real): rompimento da faixa de abertura, pullback na média, reversão à média no desvio do VWAP, retorno do gap. Só entram os que o Gabriel de fato opera ou ensina.
+| Semana | Carrossel | Pilar | Reel | CTA |
+|---|---|---|---|---|
+| 1 | Testei 5 sistemas no mini dólar. Nenhum sobreviveu ao custo | Processo | O VWAP: de +R$ 3.935 a +R$ 96 com custo | BFR (corretagem zero reduz uma parte do custo, não todas) |
+| 2 | Geopolítica e dólar: como uma notícia de fora vira ponto no WDO | Economia e geopolítica | A reação do dólar a um evento recente | Tickmill ou BFR (1 só) |
+| 3 | Como fazer um backtest do zero na plataforma | Processo | Passo a passo em 30 s | BFR |
+| 4 | Juros, Fed e Copom: o mapa de quem manda no dólar este mês | Economia e geopolítica | Calendário da semana | Sala |
+| 5 | O custo do trade: o que a corretagem zero muda e o que não muda | Processo | Conta de uma operação no WDO | BFR |
+| 6 | Petróleo, guerra e inflação: a cadeia que chega à bolsa brasileira | Economia e geopolítica | Uma cadeia em 40 s | BFR |
 
-Regra de ouro: todo post de processo termina com o que o teste **não** prova.
+Próximos testes: variantes do VWAP e do gap só vendido (como hipótese, fora da amostra), pivô como filtro, outro mercado (mini índice).
+
+Eventos de agenda (Fed, Copom, payroll, IPCA, decisões geopolíticas) só no dia ou na véspera, com data checada.

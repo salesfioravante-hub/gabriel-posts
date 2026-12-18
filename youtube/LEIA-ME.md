@@ -28,20 +28,20 @@ Arquivos prontos em `out/`, fontes editáveis em `src/` (HTML). Para gerar de no
 **Handle sugerido:** @gabrielfioravante (confira se está livre; o do Instagram é @gabriel.fioravante)
 
 **Descrição:**
-Economia, cripto, trading e inteligência artificial aplicada ao mercado financeiro, com processo e prática. Sou trader e professor. Aqui eu mostro como eu testo ideias, como leio o mercado e como uso IA para trabalhar melhor.
+Economia, geopolítica, cripto, trading e inteligência artificial aplicada ao mercado financeiro, com processo e prática. Sou trader e professor. Aqui eu mostro como eu testo ideias, como leio o mercado e como uso IA para trabalhar melhor.
 
-Vídeos novos toda semana. Playlists: Economia · Cripto · Trading · IA no mercado.
+Vídeos novos toda semana. Playlists: Economia e geopolítica · Cripto · Trading · IA no mercado.
 
 Instagram: @gabriel.fioravante
 
 Conteúdo educacional, sem recomendação de investimento. Operar contratos futuros, forex e criptoativos envolve risco de perdas, inclusive acima do capital investido. Resultados passados não garantem resultados futuros.
 
-**Palavras-chave do canal:** trading, day trade, mini dólar, mini índice, forex, bitcoin, cripto, economia, inteligência artificial, backtest, mercado financeiro
+**Palavras-chave do canal:** trading, day trade, mini dólar, mini índice, forex, bitcoin, cripto, economia, geopolítica, inteligência artificial, backtest, mercado financeiro
 
 > Atenção: se for citar Tickmill ou BFR em vídeo ou na descrição, valem as mesmas regras do Instagram: um parceiro por vídeo, dado da Tickmill "segundo a Tickmill", aviso de risco na descrição.
 
 ## Quatro playlists (os quatro pilares)
-1. **Economia:** o que move o dólar, o juro e a bolsa, em linguagem de operador.
+1. **Economia e geopolítica:** o que move o dólar, o juro, o petróleo e a bolsa, e como guerras, eleições e decisões de bancos centrais chegam ao preço, em linguagem de operador.
 2. **Cripto:** Bitcoin e o resto, com método.
 3. **Trading:** processo, backtest, risco e rotina.
 4. **IA no mercado:** como usar IA para pesquisar, testar e organizar o trabalho.
