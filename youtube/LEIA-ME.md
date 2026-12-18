@@ -70,3 +70,11 @@ Avatar, logos claro/escuro e banner agora usam a foto de perfil do Gabriel com a
 Roteiro visual: quadrado cobalto explode → TOURO + velas subindo ("ALTA") → gota de petróleo cai na linha de preço ("PETRÓLEO") → URSO + queda ("CRISE") → duelo touro x urso → rede neural ("IA") colapsa → marca GF. + nome + tagline.
 Fonte: `intro/` (`intro.html` animação em canvas, `heads.js` cabeças em facetas, `audio.py` trilha). Para regenerar: `node intro/frames.js /tmp/fr && python3 intro/audio.py /tmp/intro.wav` e montar com ffmpeg (`-framerate 30 -i f%04d.png -i intro.wav -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac`).
 Recomendação: não abrir o vídeo com a intro. Gancho de 10–15 s primeiro, depois a intro (ou uma versão de 3–4 s).
+
+## Slides dos vídeos (`youtube/slides/`)
+Roteiro em formato de apresentação para gravar com algo na tela. Abrir `index.html` no Chrome.
+- `v1-5-sistemas.html` (23 slides), `v2-brasil-2027.html` (16), `v3-ia-trade.html` (17).
+- Teclas: → avança (revela item por item) · ← volta · F tela cheia · S janela de notas do apresentador (arraste para outro monitor/celular; tem relógio e lista de slides) · N notas sobre a tela · V mostra as marcas "conferir" · número + Enter pula · Ctrl+P gera PDF (1 slide por página).
+- Fala de cada slide fica nas notas (`<aside class="notes">`). Ilustrações são marcadas "não é dado real"; troque por prints do TradingView quando tiver.
+- Editar: o conteúdo está em `vN.body.html`; rodar `python3 build.py` regenera os HTML. Cores/fontes em `slides.css` (mesma marca do canal).
+- Pacote pronto para levar: `youtube/out/slides-gabriel-fioravante.zip`.

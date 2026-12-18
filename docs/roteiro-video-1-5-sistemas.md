@@ -90,7 +90,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 
 ### 11:00 O que é VWAP, sem fórmula assustadora
 - **VWAP = preço médio do dia ponderado pelo volume.** Cada negócio pesa pelo tamanho dele. Se muito volume negociou a 5,70 e pouco a 5,72, a média fica perto de 5,70.
-- Exemplo na tela (3 candles inventados, avisar que é ilustrativo): 100 contratos a 5,70, 50 a 5,71, 10 a 5,72 → VWAP = (100·5,70 + 50·5,71 + 10·5,72) / 160 ≈ 5,7056.
+- Exemplo na tela (3 candles inventados, avisar que é ilustrativo): 100 contratos a 5,70, 50 a 5,71, 10 a 5,72 → VWAP = (100·5,70 + 50·5,71 + 10·5,72) / 160 = 912,7 / 160 ≈ 5,7044.
 - **Zera todo dia.** É um retrato do pregão de hoje: onde o dinheiro de verdade negociou.
 - Diferença para uma média móvel: a média móvel pesa todos os candles igual. O VWAP pesa pelo volume e recomeça do zero a cada dia.
 

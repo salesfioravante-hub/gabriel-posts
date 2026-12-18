@@ -1,0 +1,187 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vídeo 3: IA no day trade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slides.css"></head><body>
+<div id="stage">
+<section class="slide cobalt" data-title="Capa / gancho" data-time="0:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">IA para o trading · ao vivo</div>
+<div class="d" style="position:absolute;left:120px;top:200px;font-size:420px;line-height:.85">3</div>
+<div class="d f" style="position:absolute;left:120px;top:600px;font-size:96px;max-width:1650px;line-height:1.05">jeitos de usar IA no day trade.</div>
+<div class="d f" style="position:absolute;left:120px;top:830px;font-size:56px">…e 1 que vai te quebrar.</div>
+<div class="foot"><span>Gabriel Fioravante</span><span>Com o Claude, ao vivo</span></div>
+<aside class="notes"><p><strong>GANCHO (seu).</strong> Sugestão: "Eu uso uma IA para testar ideias, revisar meus erros e me preparar para o pregão. Hoje vou te mostrar três usos ao vivo, <strong>incluindo onde ela erra</strong>, porque se ninguém te mostra isso você acaba confiando no número errado."</p><p>A IA do vídeo é o Claude. Ele aparece como ferramenta, não como guru.</p></aside>
+</section>
+
+<section class="slide ink" data-title="Regra de ouro" data-time="0:30">
+<div class="gf">GF<b></b></div>
+<div class="tag">Regra de ouro</div>
+<h2 class="d" style="margin-top:30px;font-size:96px">A IA não prevê o mercado.<br><span class="cb">Ela acelera o seu trabalho e te questiona.</span></h2>
+<ul class="plain mt3"><li class="f">Peça <b>código ou conta</b>, nunca o resultado "de cabeça"</li><li class="f">Dê as regras em 5 linhas: entrada, saída, stop, <b>custos</b> e <b>quando a ordem executa</b></li><li class="f">O que você não disser, ela preenche com a suposição mais conveniente</li><li class="f">Você <b>confere</b>. Sempre</li></ul>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Número sem código que rodou foi <em>escrito</em>, não calculado. Esta é a frase que fica.</p></aside>
+</section>
+
+<section class="slide" data-title="Os 3 pontos" data-time="2:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">O roteiro de hoje</div>
+<h2 class="d" style="margin-top:30px">Três usos, três demonstrações.</h2>
+<div class="grid g3" style="margin-top:60px;gap:30px">
+<div class="card f" style="min-height:520px"><div class="big cb" style="font-size:100px">1</div><h4 class="mt1">Da ideia ao teste</h4><p>Transformar uma regra em código de backtest e <b>auditar</b> o teste.</p><p class="muted mt1" style="font-size:26px">Risco: custo zero, valor do ponto, antecipação de sinal.</p></div>
+<div class="card f" style="min-height:520px"><div class="big cb" style="font-size:100px">2</div><h4 class="mt1">Seu diário de operações</h4><p>Descobrir <b>onde você perde dinheiro</b> com o seu próprio dado.</p><p class="muted mt1" style="font-size:26px">Risco: correlação não é causa; amostra pequena.</p></div>
+<div class="card f" style="min-height:520px"><div class="big cb" style="font-size:100px">3</div><h4 class="mt1">Pré-mercado</h4><p>Calendário, notícias e cenários "se/então" em minutos.</p><p class="muted mt1" style="font-size:26px">Risco: data, hora e número errados.</p></div>
+</div>
+<div class="foot"><span></span><span>E 1 uso que não faz sentido: pedir o sinal do dia</span></div>
+<aside class="notes"><p>Por que esses três: (1) é o que mais economiza horas e foi como fiz o teste do vídeo de terça; (2) responde "onde eu perco?" sem achismo; (3) poupa ~30 min por dia e evita operar às cegas em dia de dado.</p><p>Referência: guias brasileiros (Sistema Quant) cobrem o ponto 2 em texto; vídeos em inglês focam no ponto 1; ninguém mostra com WIN/WDO e erro à vista (lacuna do canal).</p></aside>
+</section>
+
+<section class="slide ink" data-title="Ponto 1: da ideia ao teste" data-time="2:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 1 de 3</div>
+<h1 class="d" style="position:absolute;left:120px;top:260px;font-size:170px">Da ideia<br>ao teste.</h1>
+<div class="lead f" style="position:absolute;left:120px;top:720px;font-size:50px">Regra em português → código → <b class="cb">auditoria</b>.</div>
+<div class="foot"><span>≈ 7 minutos · demonstração</span><span></span></div>
+<aside class="notes"><p>Tempo: 2:00 a 9:30. Tenha o TradingView aberto numa aba e o Claude em outra.</p></aside>
+</section>
+
+<section class="slide" data-title="1a) Escreva a ideia" data-time="2:30">
+<div class="gf">GF<b></b></div>
+<div class="live">AO VIVO</div>
+<div class="tag">Ponto 1 · passo 1: a ideia, crua</div>
+<h2 class="d" style="margin-top:30px;max-width:1200px">Cole no Claude.</h2>
+<div class="prompt f mt2" style="font-size:36px">No mini dólar, em gráfico de 5 min, entre 10h e 16h40: compro quando o candle fecha abaixo da banda inferior do VWAP de 2 desvios; vendo quando fecha acima da superior. Alvo no VWAP, stop de 1,5 ATR. Zero tudo às 17h30. Escreva em Pine Script v5.</div>
+<div class="band f" style="margin-top:40px">Depois: cole o código no TradingView e rode. Mostre o gráfico.</div>
+<div class="foot"><span>É a regra do VWAP do vídeo de terça</span><span></span></div>
+<aside class="notes"><p>Mostre que a regra cabe em 3 linhas e o código sai em segundos. <strong>Ainda não confie no resultado.</strong></p></aside>
+</section>
+
+<section class="slide" data-title="1b) Audite o teste" data-time="5:00">
+<div class="gf">GF<b></b></div>
+<div class="live">AO VIVO</div>
+<div class="tag">Ponto 1 · passo 2: a auditoria</div>
+<h2 class="d" style="margin-top:30px;max-width:1200px">Agora peça que ele critique o próprio código.</h2>
+<div class="prompt f mt2" style="font-size:34px">Revise o código que você escreveu. Responda: (1) em qual candle cada ordem é executada? (2) qual custo por operação está embutido? (3) qual é o valor de cada ponto no WDO? (4) que erros de antecipação (look-ahead) podem existir? (5) o contrato contínuo tem problema de rolagem? Mostre as linhas do código que respondem cada item.</div>
+<div class="foot"><span>Cole este prompt e leia a resposta em voz alta</span><span></span></div>
+<aside class="notes"><p>Mostre o que ele pega <strong>e o que você precisa conferir</strong>. Pontos reais do teste do vídeo 1: custo zero por padrão; valor do ponto (WDO R$ 10, WIN R$ 0,20: errar multiplica por 50); contrato contínuo sem ajuste de rolagem; amostra de ~4 meses (a IA não sabe do limite do seu plano).</p></aside>
+</section>
+
+<section class="slide" data-title="1c) As 5 perguntas" data-time="7:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 1 · o que você sempre pergunta</div>
+<h2 class="d" style="margin-top:30px">Cinco perguntas para todo backtest.</h2>
+<ul class="rules" style="margin-top:36px;max-width:1650px"><li class="f">Em qual candle a ordem é executada? <span class="muted">(o ideal: o seguinte ao sinal)</span></li><li class="f">Qual é o custo de cada operação, ida e volta? <span class="muted">(se for zero, coloque)</span></li><li class="f">Quais dados entram e quem os escolheu?</li><li class="f">Stop e alvo são checados na máxima/mínima ou só no fechamento?</li><li class="f">Quantas operações? <span class="muted">(menos de 100: não confie)</span></li></ul>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Dica de edição: mostre uma <strong>conferência manual</strong> (um trade da lista do TradingView contra o gráfico). É a imagem que ensina o hábito.</p><p>Fala de honestidade: "O Claude escreveu o teste de terça. Quem decidiu regras, horários e quando confiar no número fui eu, e só confiei depois de conferir cinco operações na mão."</p></aside>
+</section>
+
+<section class="slide ink" data-title="Ponto 2: diário" data-time="9:30">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 2 de 3</div>
+<h1 class="d" style="position:absolute;left:120px;top:260px;font-size:170px">Seu diário<br>de operações.</h1>
+<div class="lead f" style="position:absolute;left:120px;top:720px;font-size:50px">Onde eu <b class="cb">realmente</b> perco dinheiro?</div>
+<div class="foot"><span>≈ 5 minutos · demonstração</span><span></span></div>
+<aside class="notes"><p>Tempo: 9:30 a 14:30.</p></aside>
+</section>
+
+<section class="slide" data-title="2a) Prepare o CSV" data-time="10:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 2 · antes de mandar</div>
+<h2 class="d" style="margin-top:30px">Dados limpos, ou resposta errada.</h2>
+<div class="grid g2" style="margin-top:50px;gap:40px">
+<div class="card f hl"><h4 class="cb">Faça</h4><ul class="plain"><li style="font-size:30px">CSV com data, hora, ativo, lado, resultado e <b>uma coluna "setup"</b></li><li style="font-size:30px">Histórico <b>completo</b>: ganhos <b>e</b> perdas</li><li style="font-size:30px">Tire ordens canceladas e simulador</li><li style="font-size:30px">Anonimize: sem dado pessoal</li></ul></div>
+<div class="card f"><h4 class="neg">Não faça</h4><ul class="plain"><li style="font-size:30px">Mandar só os melhores trades "para achar o padrão"</li><li style="font-size:30px">Perguntar "meu setup é bom, certo?" esperando um sim</li><li style="font-size:30px">Misturar períodos de regimes muito diferentes sem avisar</li></ul></div>
+</div>
+<div class="foot"><span>Use um CSV de exemplo na gravação: nunca conta real</span><span></span></div>
+<aside class="notes"><p>Dados enviesados dão padrões que não existem. Mostre o CSV de exemplo (avise "dados de exemplo").</p></aside>
+</section>
+
+<section class="slide" data-title="2b) As perguntas" data-time="11:30">
+<div class="gf">GF<b></b></div>
+<div class="live">AO VIVO</div>
+<div class="tag">Ponto 2 · anexe o CSV e pergunte</div>
+<div class="prompt f" style="margin-top:100px;font-size:32px"><b>1.</b> Tenho N operações no WIN e WDO (anexo). Calcule: win rate, payoff (ganho médio ÷ perda média), resultado por faixa de horário (9–10h, 10–12h, 12–14h, 14–17h), resultado por setup e os 10 piores trades. Mostre as contas e o código que usou.</div>
+<div class="prompt f mt1" style="font-size:32px"><b>2.</b> Desafie a conclusão: a diferença entre as faixas de horário é estatisticamente relevante ou pode ser sorte? Qual amostra mínima eu precisaria?</div>
+<div class="prompt f mt1" style="font-size:32px"><b>3.</b> Em quais dias operei mais de X vezes ou perdi mais de Y? O que acontece na operação seguinte a uma perda? Há sinal de overtrading ou de operar para recuperar?</div>
+<div class="foot"><span>A pergunta 2 é a mais importante</span><span></span></div>
+<aside class="notes"><p>Mostre tabelas por horário/setup, os piores trades. Depois a pergunta 2: ela te contraria.</p></aside>
+</section>
+
+<section class="slide" data-title="2c) O que a IA não diz" data-time="13:30">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 2 · cuidado</div>
+<h2 class="d" style="margin-top:30px">Ela mostra o número.<br>A interpretação é sua.</h2>
+<div class="grid g2" style="margin-top:50px;gap:40px">
+<div class="card f hl"><h4 class="cb">Pode dizer</h4><p>"Você perde depois das 14h."<br>"Sua perda média é 3× o ganho médio."</p></div>
+<div class="card f"><h4>Não pode dizer</h4><p><b>Por quê.</b> Hora é correlação: pode ser cansaço, menos volatilidade ou sorte.</p></div>
+</div>
+<div class="band f" style="margin-top:50px">Transforme o achado em regra testada à frente: "próximas 50 operações, não opero depois das 14h". Compare com 100–200 novas.</div>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Prospectivo > retrospectivo. Se o setup está perdendo, peça "discorde de mim". IA tende a concordar com quem pergunta esperando concordância.</p></aside>
+</section>
+
+<section class="slide ink" data-title="Ponto 3: pré-mercado" data-time="14:30">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 3 de 3</div>
+<h1 class="d" style="position:absolute;left:120px;top:260px;font-size:170px">O pré-<br>mercado.</h1>
+<div class="lead f" style="position:absolute;left:120px;top:720px;font-size:50px">Não operar às cegas em dia de dado.</div>
+<div class="foot"><span>≈ 4 minutos · demonstração</span><span></span></div>
+<aside class="notes"><p>Tempo: 14:30 a 18:30.</p></aside>
+</section>
+
+<section class="slide" data-title="3a) Calendário e notícias" data-time="15:00">
+<div class="gf">GF<b></b></div>
+<div class="live">AO VIVO</div>
+<div class="tag">Ponto 3 · cole o calendário do dia</div>
+<div class="prompt f" style="margin-top:90px;font-size:32px"><b>1.</b> Hoje é [data]. Estes são os eventos: [cole a lista]. Para cada um: horário de Brasília, importância e por que importa para o WDO e o WIN. Ordene por horário. <b>Marque o que eu preciso conferir na fonte oficial.</b></div>
+<div class="prompt f mt1" style="font-size:32px"><b>2.</b> [cole 2 ou 3 manchetes] Resuma em 5 linhas o que mudou desde ontem para dólar, juros e petróleo. Separe fato de interpretação. Diga o que você não sabe.</div>
+<div class="prompt f mt1" style="font-size:32px"><b>3.</b> Se o dado vier acima/abaixo da expectativa, o que costuma ocorrer com DXY e dólar/real? Isso é padrão histórico, não garantia. Diga a incerteza.</div>
+<div class="foot"><span>Fonte do calendário: TradingView ou site oficial</span><span></span></div>
+<aside class="notes"><p>Se tiver uma fonte ligada ao Claude (calendário/notícias), ótimo; senão você cola o texto. A IA <strong>não tem preço em tempo real</strong> sem ferramenta: se ela disser "o dólar está em X", pergunte de onde veio.</p></aside>
+</section>
+
+<section class="slide" data-title="3b) Confira na fonte" data-time="17:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">Ponto 3 · a conferência</div>
+<h2 class="d" style="margin-top:30px">Abra a fonte oficial.<br><span class="cb">Confira horário e número.</span></h2>
+<div class="grid g3" style="margin-top:50px;gap:30px">
+<div class="card f"><h4>Horário</h4><p>Fuso e horário de verão errados são o erro mais comum.</p></div>
+<div class="card f"><h4>Data</h4><p>Fed, Copom, payroll, CPI, IPCA: sempre na fonte oficial.</p></div>
+<div class="card f hl"><h4>Número</h4><p>Expectativa e valor anterior. Sem fonte, ignore.</p></div>
+</div>
+<div class="d f" style="font-size:50px;margin-top:60px">A decisão de operar continua na <span class="cb">sua</span> mão.</div>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Mostre ao vivo a conferência de um evento. Se a IA errou algo, mostre: isso constrói confiança.</p></aside>
+</section>
+
+<section class="slide" data-title="O que NÃO fazer" data-time="18:30">
+<div class="gf">GF<b></b></div>
+<div class="tag" style="color:#C2362B">O uso que vai te quebrar</div>
+<h2 class="d" style="margin-top:30px">"Qual o sinal de compra<br>para amanhã?"</h2>
+<ul class="plain mt2"><li class="f">Sem base de dados, sem teste, sem custo. IA generativa soa <b>convincente</b>, não correta, sobre o futuro</li><li class="f">Seguir backtest da IA <b>sem rodar o código</b></li><li class="f">Mandar só os trades vencedores para "achar o padrão"</li><li class="f">Pedir que ela valide o que você já quer acreditar</li><li class="f">Colocar dinheiro por um número que ela deu <b>sem fonte</b></li></ul>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Mostre o Claude qualificando/recusando a pergunta "qual o sinal de amanhã" e explique por que a resposta não vale.</p></aside>
+</section>
+
+<section class="slide ink" data-title="Onde a IA errou hoje" data-time="19:30">
+<div class="gf">GF<b></b></div>
+<div class="tag">Segmento fixo do canal</div>
+<h1 class="d" style="position:absolute;left:120px;top:300px;font-size:150px">Onde a IA<br>errou hoje.</h1>
+<div class="lead f" style="position:absolute;left:120px;top:700px;font-size:46px;max-width:1500px">Cole aqui o print do erro real da gravação: o valor do ponto, uma data, uma conta.</div>
+<div class="foot"><span>Não encene: se não houve erro, diga quanto tempo a conferência levou</span><span></span></div>
+<aside class="notes"><p>É o segmento que constrói confiança. Se não houver erro hoje, diga "hoje não achei erro, mas a conferência levou X minutos".</p></aside>
+</section>
+
+<section class="slide cobalt" data-title="Fecho e CTA" data-time="20:00">
+<div class="gf">GF<b></b></div>
+<div class="tag">Resumo</div>
+<div class="d" style="font-size:78px;margin-top:40px;max-width:1600px">Use a IA para <u>testar</u> ideias, <u>auditar</u> seus erros e <u>preparar</u> o dia. Não para adivinhar o amanhã.</div>
+<div class="f" style="font-size:44px;margin-top:50px;max-width:1500px;line-height:1.3">Inscreva-se: toda semana, uma ideia de trading, uma de economia e uma de IA, com os erros incluídos.</div>
+<div class="f" style="position:absolute;left:120px;right:120px;bottom:130px;font-size:26px;line-height:1.4;border-top:2px solid #4a74f7;padding-top:20px;color:#dbe4ff">Conteúdo educacional. IA pode errar. Confira dados e horários nas fontes oficiais. Não é recomendação de investimento.</div>
+<div class="foot"><span>Gabriel Fioravante</span><span>Inscreva-se no canal</span></div>
+<aside class="notes"><p>Sem parceiro neste vídeo (sugestão). Se quiser, BFR, nunca os dois. Só peça "comenta prompts" se de fato entregar o material.</p></aside>
+</section>
+</div>
+<div id="ov"></div><div id="prog"></div>
+<div id="hint">→ avança · ← volta · F tela cheia · S notas do apresentador · N notas na tela · V marcas "conferir" · nº+Enter pula</div>
+<script src="slides.js"></script></body></html>
