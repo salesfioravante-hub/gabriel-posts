@@ -1,0 +1,27 @@
+//@version=5
+strategy("S2 Pullback media WDO", overlay=true, initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=1, slippage=1, pyramiding=0)
+tz = "America/Sao_Paulo"
+tmin = hour(time, tz) * 60 + minute(time, tz)
+e21 = ta.ema(close, 21)
+e50 = ta.ema(close, 50)
+atr = ta.atr(14)
+up = e21 > e50 and close > e50
+dn = e21 < e50 and close < e50
+var float stp = na
+var float tgt = na
+win = tmin >= 600 and tmin < 1000
+if win and strategy.position_size == 0
+    if up and low <= e21 and close > e21
+        stp := close - 1.5 * atr
+        tgt := close + 3 * atr
+        strategy.entry("L", strategy.long)
+    else if dn and high >= e21 and close < e21
+        stp := close + 1.5 * atr
+        tgt := close - 3 * atr
+        strategy.entry("S", strategy.short)
+if strategy.position_size > 0
+    strategy.exit("xL", "L", stop=stp, limit=tgt)
+if strategy.position_size < 0
+    strategy.exit("xS", "S", stop=stp, limit=tgt)
+if tmin >= 1050
+    strategy.close_all()

@@ -1,0 +1,22 @@
+//@version=5
+strategy("S3 VWAP desvio WDO", overlay=true, initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=1, slippage=1, pyramiding=0)
+tz = "America/Sao_Paulo"
+tmin = hour(time, tz) * 60 + minute(time, tz)
+newDay = dayofmonth(time, tz) != dayofmonth(time[1], tz)
+[vw, upb, lob] = ta.vwap(hlc3, newDay, 2)
+atr = ta.atr(14)
+var float stp = na
+win = tmin >= 600 and tmin < 1000
+if win and strategy.position_size == 0 and not na(upb)
+    if close < lob
+        stp := close - 1.5 * atr
+        strategy.entry("L", strategy.long)
+    else if close > upb
+        stp := close + 1.5 * atr
+        strategy.entry("S", strategy.short)
+if strategy.position_size > 0
+    strategy.exit("xL", "L", stop=stp, limit=vw)
+if strategy.position_size < 0
+    strategy.exit("xS", "S", stop=stp, limit=vw)
+if tmin >= 1050
+    strategy.close_all()

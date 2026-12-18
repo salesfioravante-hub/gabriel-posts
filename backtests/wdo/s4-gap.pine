@@ -1,0 +1,31 @@
+//@version=5
+strategy("S4 Gap WDO", overlay=true, initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=1, slippage=1, pyramiding=0)
+tz = "America/Sao_Paulo"
+tmin = hour(time, tz) * 60 + minute(time, tz)
+newDay = dayofmonth(time, tz) != dayofmonth(time[1], tz)
+var float prevClose = na
+var float dayOpen = na
+var bool done = false
+var float stp = na
+if newDay
+    prevClose := close[1]
+    dayOpen := open
+    done := false
+gap = dayOpen - prevClose
+thr = prevClose * 0.0015
+rollDay = dayofmonth(time, tz) <= 3
+if not done and tmin >= 555 and tmin < 720 and not rollDay and not na(gap) and strategy.position_size == 0
+    if gap > thr
+        stp := close + gap
+        strategy.entry("S", strategy.short)
+        done := true
+    else if gap < -thr
+        stp := close + gap
+        strategy.entry("L", strategy.long)
+        done := true
+if strategy.position_size > 0
+    strategy.exit("xL", "L", stop=stp, limit=prevClose)
+if strategy.position_size < 0
+    strategy.exit("xS", "S", stop=stp, limit=prevClose)
+if tmin >= 1050
+    strategy.close_all()

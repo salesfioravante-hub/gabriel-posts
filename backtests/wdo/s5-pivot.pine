@@ -1,0 +1,44 @@
+//@version=5
+strategy("S5 Pivot WDO", overlay=true, initial_capital=50000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=1, slippage=1, pyramiding=0)
+tz = "America/Sao_Paulo"
+tmin = hour(time, tz) * 60 + minute(time, tz)
+newDay = dayofmonth(time, tz) != dayofmonth(time[1], tz)
+var float dH = na
+var float dL = na
+var float dC = na
+var float pH = na
+var float pL = na
+var float pC = na
+if newDay
+    pH := dH
+    pL := dL
+    pC := dC
+    dH := high
+    dL := low
+else
+    dH := math.max(dH, high)
+    dL := math.min(dL, low)
+dC := close
+pp = (pH + pL + pC) / 3
+r1 = 2 * pp - pL
+s1 = 2 * pp - pH
+r2 = pp + (pH - pL)
+s2 = pp - (pH - pL)
+var float stp = na
+var float tgt = na
+win = tmin >= 570 and tmin < 1000 and not na(pp) and (pp - s1) >= 5
+if win and strategy.position_size == 0
+    if low <= s1 and close > s1
+        stp := s2
+        tgt := pp
+        strategy.entry("L", strategy.long)
+    else if high >= r1 and close < r1
+        stp := r2
+        tgt := pp
+        strategy.entry("S", strategy.short)
+if strategy.position_size > 0
+    strategy.exit("xL", "L", stop=stp, limit=tgt)
+if strategy.position_size < 0
+    strategy.exit("xS", "S", stop=stp, limit=tgt)
+if tmin >= 1050
+    strategy.close_all()
