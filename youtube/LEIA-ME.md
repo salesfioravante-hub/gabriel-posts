@@ -51,5 +51,5 @@ Conteúdo educacional, sem recomendação de investimento. Operar contratos futu
 
 ## Marca com foto (18/12/2026)
 Avatar, logos claro/escuro e banner agora usam a foto de perfil do Gabriel com a faixa "GF." (classe `.pm` em `src/base.css`).
-- Foto-fonte: `src/assets/gabriel-1200.png` (fica fora do git, `.gitignore`). Origem: 200×200 px, então a foto sai macia em tamanhos grandes. Para o final, trocar por uma foto original em alta resolução e rodar `node render.js`.
+- Foto-fonte: `src/assets/gabriel-1200.png` (fica fora do git, `.gitignore`), recorte da foto original em alta resolução enviada pelo Gabriel em 18/12/2026. Para trocar a foto, substituir esse arquivo e rodar `node render.js`.
 - Watermark, thumbnails, abertura, tela final, terço inferior e shorts seguem com o monograma "GF." (leitura em tamanho pequeno).
