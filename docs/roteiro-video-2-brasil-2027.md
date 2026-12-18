@@ -5,7 +5,7 @@ Alternativas: "Brasil 2027: o que muda no seu dinheiro depois desta semana" · "
 **Quarta 23/12.** Duração-alvo: 20 a 24 min. Gancho é seu.
 **Linha editorial:** descrever o que foi decidido, mostrar o canal de transmissão até dólar, juros, Bolsa e petróleo, e dar cenários condicionais. **Sem torcida política, sem previsão de preço, sem "vai explodir".** A pergunta que o vídeo responde: *"o que essas decisões mudam para quem opera dólar, juro e Bolsa em 2027?"*
 
-> **Verificação obrigatória antes de gravar (23/12):** os dados abaixo são de pesquisa até 18/12. Número marcado **[conferir]** veio de resumo de notícia ou de snippet e precisa ser checado na fonte primária (BCB, Agência Brasil, Planalto, Focus). Gravando dia 23, atualize: Focus de 21/12, dólar/Ibovespa/petróleo do dia e qualquer notícia nova. O lembrete de 19/12 10h40 vai gerar `docs/youtube-dados-economia-2026.md` com a variação em 2026 do dólar, Ibovespa, petróleo, Bitcoin, DXY e a trajetória da Selic; use para os gráficos.
+> **Verificação antes de gravar:** os dados abaixo são de pesquisa até 18/12; ao gravar, diga "dados até 18/12" na tela. Número marcado **[conferir]** veio de resumo de notícia ou de snippet e precisa ser checado na fonte primária (BCB, Agência Brasil, Planalto, Focus). Se publicar só dia 23, atualize antes: Focus de 21/12, dólar/Ibovespa/petróleo e notícias novas. O lembrete de 19/12 10h40 vai gerar `docs/youtube-dados-economia-2026.md` com a variação em 2026 do dólar, Ibovespa, petróleo, Bitcoin, DXY e a trajetória da Selic; use para os gráficos.
 
 ## Mapa de tempo
 

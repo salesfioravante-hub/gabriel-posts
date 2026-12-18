@@ -14,7 +14,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 | 0:30 | Regras do teste (iguais para todos) |
 | 2:30 | Os 4 que reprovaram: o que é, regra, resultado, por quê (≈2 min cada) |
 | 11:00 | **VWAP: o contexto completo (≈9 min, o coração do vídeo)** |
-| 20:00 | Custos: o que sobra |
+| 20:00 | Custos (fala sua) |
 | 22:00 | Limites e o que testo a seguir |
 | 23:30 | Fecho, CTA, aviso de risco |
 
@@ -29,7 +29,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Ativo: mini dólar (WDO), contrato contínuo do TradingView. Gráfico de 5 minutos, que é como se opera o WDO e o WIN.
 - Período: 10/08 a 18/12/2026, quatro meses. É o máximo de 5 min que o meu plano do TradingView entrega.
 - 1 contrato. Toda posição zerada às 17h30. Sem pirâmide, uma posição por vez.
-- **Sem custos.** Corretagem, taxas e derrapagem eu coloco depois, na tela (bloco 20:00).
+- **Sem custos.** Corretagem, taxas e derrapagem ficam de fora; falo disso no bloco 20:00.
 - Parâmetros escolhidos antes, sem otimizar. "Otimizar até dar certo" é a forma mais comum de enganar a si mesmo.
 - Cada sistema é uma regra escrita, sem discricionariedade. A IA (Claude) escreveu o código a partir da regra; eu conferi.
 
@@ -139,19 +139,14 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 ### 19:00 A confirmação no mini índice (WIN)
 - Mesma regra, mesmo período, 1 contrato (R$ 0,20 por ponto): 261 operações, 47,1% de acerto, fator 1,15, **+R$ 2.359** antes dos custos, queda R$ 1.884. Comprado +R$ 585, vendido +R$ 1.774.
 - Positivo, mas fator menor que no dólar. E no período o índice caiu, o que ajuda a venda.
-- ORB e pullback também perderam no WIN. O gap no WIN ainda não rodou (limite diário do TradingView). Se rodar até a gravação, inclua; senão, diga "falta este".
+- ORB e pullback também perderam no WIN. O gap no WIN ainda não rodou (limite diário do TradingView): diga "falta este" e que sai em um próximo vídeo.
 
 ---
 
-## 20:00 O custo: o que sobra (a parte que vira o vídeo)
-Aqui você coloca os **seus custos reais** (corretora BFR/XP): corretagem por contrato, emolumentos e taxas da B3, e a derrapagem (diferença entre o preço que o sinal pede e o que você realmente consegue).
-
-*Pendência sua:* me passar custo por contrato por lado (R$) e quantos ticks de derrapagem você aceita. Com isso eu recalculo e fecho a tabela. Enquanto isso, a conta de referência:
-- Teto: R$ 17,04 por operação. Se o custo total (corretagem + taxas + derrapagem, ida e volta) passar disso, o resultado vira zero.
-- Cenário que usei no teste de 15 min: R$ 1 por lado + 1 tick (R$ 5) de derrapagem. No teste de 15 min isso deixou o VWAP praticamente em zero (≈ +R$ 96 em 397 operações).
-- Estimativa para o 5 min com o mesmo custo (≈ R$ 9,7 por operação, extrapolado do teste de 15 min, **não rodado**): 3.510 − 206 × 9,7 ≈ **+R$ 1.510**. Ainda positivo, mas bem menos da metade do bruto.
-- **Fala:** "O resultado bruto vira o resultado real só depois que você subtrai o custo. Quem não faz essa conta está olhando só metade do teste."
-- Dica de formato: mostre a tela do TradingView mudando de "sem custo" para "com custo" ao vivo. É a imagem mais forte do vídeo.
+## 20:00 Custos (você fala, sem números no roteiro)
+- Fala sugerida: "Todos esses números são **antes dos custos**. Corretagem, taxas da B3 e derrapagem vão tirar uma parte, e a parte que sobra depende da sua corretora e de como você executa. Faça essa conta com os seus custos antes de levar qualquer sistema a sério."
+- Referência única, se quiser mostrar: o VWAP rendeu em média R$ 17,04 por operação antes dos custos (R$ 3.510 / 206). Se o seu custo por operação, ida e volta, passar disso, o resultado zera.
+- Tela: TradingView com "comissão e derrapagem" em zero, e você apontando onde se coloca.
 
 ## 22:00 Limites e o que testo a seguir
 - Quatro meses, 206 operações: amostra pequena.
@@ -161,7 +156,7 @@ Aqui você coloca os **seus custos reais** (corretora BFR/XP): corretagem por co
 - Pergunta para o chat: "qual sistema você quer ver testado na sequência?"
 
 ## 23:30 Fecho
-> "O resumo honesto: de cinco sistemas clássicos, um sobreviveu antes dos custos. Depois dos custos, ele mal sobrevive. Isso não é uma notícia ruim, é o que o teste serve para mostrar. Se esse vídeo te ajudou, inscreva-se: toda semana testo uma ideia de trading, uma de economia e uma de IA."
+> "O resumo honesto: de cinco sistemas clássicos, um sobreviveu antes dos custos. Falta saber quanto sobra depois deles, e isso você calcula com os seus. Isso não é uma notícia ruim, é o que o teste serve para mostrar. Se esse vídeo te ajudou, inscreva-se: toda semana testo uma ideia de trading, uma de economia e uma de IA."
 
 **CTA (um parceiro só, BFR):** "Quer acompanhar com a BFR? Troque de assessoria pelo site da XP. O passo a passo está no comentário fixado. Código do assessor: 67544."
 *(Validar este texto com o compliance da BFR antes de publicar. Não usar Tickmill neste vídeo.)*
@@ -171,12 +166,11 @@ Aqui você coloca os **seus custos reais** (corretora BFR/XP): corretagem por co
 ## Checklist de gravação
 - [ ] "Antes dos custos" dito e escrito em todo número.
 - [ ] Prints: 2 dias do VWAP (ganho e perda), 1 dia de ORB falso, tabela final.
-- [ ] Custos reais da corretora (você me passa; eu recalculo).
-- [ ] WIN gap (lembrete 19/12 10h) incluído ou citado como pendente.
+- [ ] WIN gap citado como pendente.
 - [ ] CTA BFR validado. Aviso de risco na descrição.
 - [ ] Gancho e, depois, a intro (recomendo gancho de 10–15 s, intro curta e conteúdo).
 
 ## Descrição do vídeo (rascunho)
-Testei cinco sistemas clássicos no mini dólar com as mesmas regras: rompimento da abertura, pullback na média, retorno do gap, Pivot Point e reversão no VWAP. Resultados antes e depois dos custos, e por que eu desconfio até do que funcionou.
+Testei cinco sistemas clássicos no mini dólar com as mesmas regras: rompimento da abertura, pullback na média, retorno do gap, Pivot Point e reversão no VWAP. Resultados antes dos custos, e por que eu desconfio até do que funcionou.
 0:00 Gancho · 0:30 Regras do teste · 2:30 ORB · 4:30 Pullback · 6:30 Gap · 8:30 Pivot · 11:00 VWAP · 20:00 Custos · 22:00 Limites
 Conteúdo educacional, sem recomendação de investimento. Backtest não garante resultado futuro. Código Pine de cada sistema: (link, se decidir publicar).
