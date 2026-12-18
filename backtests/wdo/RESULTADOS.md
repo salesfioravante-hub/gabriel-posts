@@ -25,3 +25,23 @@
 - Backtest não prova resultado futuro.
 
 Códigos Pine nesta pasta (`s1` a `s5`), já com custo zerado. Cole no TradingView, escolha `BMFBOVESPA:WDO1!` em 5 minutos e ajuste Propriedades > Comissão/derrapagem para mostrar os custos.
+
+---
+
+# Mini índice (WIN), 5 minutos, sem custos, 10/08/2026 a 18/12/2026
+
+Mesmos sistemas e parâmetros, com os limiares em pontos escalados (faixa mínima da abertura 90 pontos; distância mínima do pivô 150 pontos). 1 contrato (R$ 0,20 por ponto). Códigos em `backtests/win/`.
+
+| # | Sistema | Operações | Acerto | Fator de lucro | Resultado bruto | Pior queda |
+|---|---|---|---|---|---|---|
+| 1 | Rompimento da faixa de abertura | 89 | 43,8% | 0,83 | −R$ 1.907 | R$ 4.772 |
+| 2 | Pullback na média | 259 | 34,7% | 0,87 | −R$ 2.215 | R$ 4.130 |
+| 3 | **Reversão no desvio do VWAP** | 261 | 47,1% | **1,15** | **+R$ 2.359** | R$ 1.884 |
+| 4 | Retorno do gap | não rodado | | | | |
+| 5 | Pivot Point | 79 | 49,4% | 1,25 | +R$ 1.638 | R$ 2.485 |
+
+- **Gap no WIN:** não foi rodado, a cota diária de chamadas do TradingView acabou. O código está pronto em `backtests/win/s4-gap.pine`.
+- **VWAP:** positivo nos dois lados (comprado +R$ 585, vendido +R$ 1.774). Fator menor que no dólar (1,15 contra 1,37).
+- **Pivot Point:** positivo no WIN, negativo no WDO. Todo o ganho vem do **vendido** (+R$ 2.464, fator 1,89, 39 operações); o comprado perdeu R$ 826. Amostra pequena e limiar escolhido por mim. Tratar como hipótese, não como resultado.
+- **ORB e pullback:** negativos também no WIN.
+- O mesmo período (ago a dez/2026) tem o índice em queda (−R$ 1.089 comprando e segurando 1 contrato), o que pode favorecer o lado vendido nos testes.
