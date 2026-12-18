@@ -1,0 +1,125 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Intro</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#0E1A24}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="heads.js"></script>
+<script>
+const W=1920,H=1080,FPS=30,DUR=8.2;
+const C={ice:'#E9EEF1',ink:'#0E1A24',cob:'#0A47F5',cl:'#6E95FF',mut:'#5B6B78',rule:'#C3CCD3'};
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const off=document.createElement('canvas');off.width=W;off.height=H;const octx=off.getContext('2d');
+// ---------- utilidades
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const E={outCubic:t=>1-Math.pow(1-t,3),inCubic:t=>t*t*t,outExpo:t=>t>=1?1:1-Math.pow(2,-10*t),inExpo:t=>t<=0?0:Math.pow(2,10*t-10),
+ inOutCubic:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,outBack:t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function txt(g,s,x,y,size,color,o={}){g.save();g.font=`800 ${size}px Archivo`;g.fontStretch=o.stretch||'expanded';g.letterSpacing=(o.ls!=null?o.ls:-0.02*size)+'px';
+ if(o.geist){g.font=`${o.w||500} ${size}px Geist`;g.fontStretch='normal';g.letterSpacing=(o.ls||0)+'px'}
+ g.fillStyle=color;g.globalAlpha=o.a==null?1:o.a;g.textAlign=o.align||'left';g.textBaseline=o.base||'alphabetic';g.fillText(s,x,y);g.restore()}
+function measure(g,s,size,o={}){g.save();g.font=`800 ${size}px Archivo`;g.fontStretch='expanded';g.letterSpacing=(-0.02*size)+'px';const w=g.measureText(s).width;g.restore();return w}
+// impactos de câmera: [instante global, amplitude]
+const HITS=[[0.4,10],[0.85,26],[2.65,14],[4.05,34],[4.82,22],[6.4,18]];
+function shake(t){let x=0,y=0;for(const [t0,a] of HITS){const d=t-t0;if(d<0||d>0.8)continue;const k=a*Math.exp(-d*9);x+=k*Math.sin(d*95+t0*7);y+=k*Math.cos(d*83+t0*3)}return[x,y]}
+function grid(g,bg,alpha,step=120){g.save();g.strokeStyle=bg;g.globalAlpha=alpha;g.lineWidth=2;g.beginPath();for(let x=0;x<=W;x+=step){g.moveTo(x,0);g.lineTo(x,H)}for(let y=0;y<=H;y+=step){g.moveTo(0,y);g.lineTo(W,y)}g.stroke();g.restore()}
+function corners(g,color,a){g.save();g.strokeStyle=color;g.globalAlpha=a;g.lineWidth=4;const m=56,L=60;[[m,m,1,1],[W-m,m,-1,1],[m,H-m,1,-1],[W-m,H-m,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+sy*L);g.lineTo(x,y);g.lineTo(x+sx*L,y);g.stroke()});g.restore()}
+const TB={bull:{T:{0:C.ice,1:C.rule,2:'#8E9FAD',ink:C.ink},TR:{0:C.rule,1:'#8E9FAD',2:C.mut,ink:C.ink}},
+          bear:{T:{0:C.cl,1:'#4A78F5',2:C.cob,ink:C.ink},TR:{0:'#4A78F5',1:C.cob,2:'#0836B8',ink:C.ink}},
+          bearIce:{T:{0:C.ice,1:C.rule,2:'#8E9FAD',ink:C.ink},TR:{0:C.rule,1:'#8E9FAD',2:C.mut,ink:C.ink}}};
+function head(g,name,cx,cy,size,tone,reveal){const t=TB[tone||name];drawHead(g,name,cx,cy,size,t.T,t.TR,C.ink,reveal)}
+
+// ---------- S0: quadrado que explode (0 – 0.4)
+function s0(g,lt){g.fillStyle=C.ink;g.fillRect(0,0,W,H);grid(g,C.cob,.35);
+ const k=E.inExpo(clamp(lt/0.4)),s=lerp(26,2600,k);g.fillStyle=C.cob;g.fillRect(W/2-s/2,H/2-s/2,s,s);}
+
+// ---------- S1: TOURO / ALTA (0.4 – 2.2)
+const candles=(()=>{const r=rng(7),a=[];const N=30;for(let i=0;i<N;i++){const p=i/(N-1);const cy=950-p*620+(r()-.5)*90;const body=40+r()*90;const up=r()>.28||i>N-6;a.push({x:90+p*1740,cy,body,wick:body*.5+20+r()*50,up})}return a})();
+function s1(g,lt){g.fillStyle=C.cob;g.fillRect(0,0,W,H);grid(g,C.cl,.22);
+ const kw=E.outExpo(seg(lt,0,.55));txt(g,'ALTA',lerp(2200,60,kw)+lt*50,730,560,'#2A5CF7');
+ candles.forEach((c,i)=>{const k=E.outCubic(seg(lt,i*.022,i*.022+.28));if(k<=0)return;const h=c.body*k,w=34;
+  g.fillStyle=c.up?C.ice:C.ink;g.fillRect(c.x-3,c.cy-c.wick*k,6,c.wick*2*k);g.fillRect(c.x-w/2,c.cy-h/2,w,h)});
+ const hk=E.outExpo(seg(lt,.28,.62)),sc=lerp(2.8,1,hk)*(1+0.05*seg(lt,.6,1.8));
+ if(hk>0){g.save();g.globalAlpha=clamp(hk*3);head(g,'bull',W/2,H/2+75,840*sc,'bull',null);g.restore()}
+ corners(g,C.ice,.5)}
+
+// ---------- S2: PETRÓLEO (2.2 – 3.4)
+function drop(g,x,y,s){g.beginPath();g.moveTo(x,y-s*1.5);g.bezierCurveTo(x+s*.15,y-s*.7,x+s*.95,y-s*.35,x+s*.95,y+s*.25);g.bezierCurveTo(x+s*.95,y+s*.85,x+s*.5,y+s*1.1,x,y+s*1.1);g.bezierCurveTo(x-s*.5,y+s*1.1,x-s*.95,y+s*.85,x-s*.95,y+s*.25);g.bezierCurveTo(x-s*.95,y-s*.35,x-s*.15,y-s*.7,x,y-s*1.5);g.closePath();g.fill()}
+function s2(g,lt){g.fillStyle=C.ice;g.fillRect(0,0,W,H);grid(g,C.rule,.7);
+ const LY=700,tI=.45;
+ // palavra
+ const kw=E.outExpo(seg(lt,.5,.95));g.save();g.beginPath();g.rect(0,0,W,LY-70);g.clip();txt(g,'PETRÓLEO',W/2,lerp(LY+260,LY-120,kw),235,C.ink,{align:'center'});g.restore();
+ // linha de preço com onda
+ g.save();g.strokeStyle=C.ink;g.lineWidth=8;g.beginPath();
+ for(let x=0;x<=W;x+=8){const d=Math.abs(x-W/2),tt=lt-tI;let y=LY;if(tt>0){const front=tt*1500;const env=Math.exp(-tt*3.2)*Math.exp(-Math.pow((d-front)/260,2));y+=Math.sin((d-front)*.045)*70*env}x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.restore();
+ // gota
+ if(lt<tI+.02){const k=E.inCubic(clamp(lt/tI));g.fillStyle=C.ink;drop(g,W/2,lerp(-200,LY-84,k),70)}
+ // respingos
+ if(lt>tI){const r=rng(21),tt=lt-tI;for(let i=0;i<16;i++){const a=-Math.PI/2+(r()-.5)*2.1,v=380+r()*520,rad=6+r()*12;const x=W/2+Math.cos(a)*v*tt,y=LY+Math.sin(a)*v*tt+1700*tt*tt;if(y>LY+4)continue;g.fillStyle=C.ink;g.beginPath();g.arc(x,y,rad*(1-tt*.8),0,7);g.fill()}
+  [0,.12,.24].forEach(dl=>{const k=seg(lt-tI-dl,0,.9);if(k<=0||k>=1)return;g.save();g.globalAlpha=1-k;g.strokeStyle=C.cob;g.lineWidth=7;g.beginPath();g.ellipse(W/2,LY,E.outCubic(k)*820,E.outCubic(k)*80,0,0,7);g.stroke();g.restore()})}
+ corners(g,C.ink,.4)}
+
+// ---------- S3: URSO / CRISE + duelo (3.4 – 5.0)
+function s3(g,lt){g.fillStyle=C.ink;g.fillRect(0,0,W,H);grid(g,C.cob,.35);
+ const kw=E.outExpo(seg(lt,0,.4));txt(g,'CRISE',lerp(-1500,90,kw),760,430,C.cob);
+ // queda: velas caindo em escada
+ const N=24;for(let i=0;i<N;i++){const p=i/(N-1),k=E.outCubic(seg(lt,.05+p*.5,.05+p*.5+.2));if(k<=0)continue;const x=100+p*1720,cy=170+p*680+((i*37)%5-2)*26,b=50+((i*53)%7)*16,w=34;
+  g.fillStyle=(i%4===0)?C.cl:C.ice;g.fillRect(x-3,cy-(b*.9+30)*k,6,(b*.9+30)*2*k);g.fillRect(x-w/2,cy-b*k/2,w,b*k)}
+ // linha da queda
+ const kl=seg(lt,.05,.6);g.save();g.strokeStyle=C.ice;g.lineWidth=9;g.lineJoin='round';g.beginPath();const pts=[];for(let i=0;i<N;i++){const p=i/(N-1);pts.push([100+p*1720,170+p*680+((i*37)%5-2)*26])}
+ const upto=kl*(N-1);for(let i=0;i<=Math.floor(upto);i++){i?g.lineTo(...pts[i]):g.moveTo(...pts[i])}if(Math.floor(upto)<N-1){const f=upto%1,a=pts[Math.floor(upto)],b=pts[Math.floor(upto)+1];g.lineTo(lerp(a[0],b[0],f),lerp(a[1],b[1],f))}g.stroke();g.restore();
+ // urso: batida, depois vai para a direita; touro entra pela esquerda
+ const bk=E.outExpo(seg(lt,.5,.85)),sc=lerp(2.8,1,bk);const mv=E.inOutCubic(seg(lt,1.0,1.3));
+ const bx=lerp(W/2,1290,mv),bs=lerp(840*sc,600,mv);
+ if(bk>0){g.save();g.globalAlpha=clamp(bk*3);head(g,'bear',bx,lerp(H/2+30,H/2+20,mv),bs,'bear',null);g.restore()}
+ const tk=E.outCubic(seg(lt,1.0,1.3));if(tk>0){head(g,'bull',lerp(-400,600,tk),H/2+20,600,'bull',null)}
+ corners(g,C.ice,.5)}
+function s3flash(g,lt){const k=seg(lt,1.42,1.62);if(k>0&&k<1){g.fillStyle=C.ice;g.globalAlpha=1-k;g.fillRect(0,0,W,H);g.globalAlpha=1}}
+
+// ---------- S4: IA — rede neural que colapsa (5.0 – 6.4)
+const NET=(()=>{const r=rng(99),cols=7,rows=6,n=[];for(let c=0;c<cols;c++){for(let k=0;k<rows;k++){n.push({c,k,x:250+c*(1420/(cols-1))+(r()-.5)*50,y:190+k*((700)/(rows-1))+(r()-.5)*60})}}
+ const e=[];n.forEach((a,i)=>{if(a.c===cols-1)return;const nx=n.filter(b=>b.c===a.c+1).map(b=>({b,d:Math.hypot(b.x-a.x,b.y-a.y)})).sort((p,q)=>p.d-q.d).slice(0,3);nx.forEach(o=>e.push([a,o.b,r()]))});return{n,e,cols}})();
+function s4(g,lt){g.fillStyle=C.ink;g.fillRect(0,0,W,H);grid(g,C.cob,.3);
+ txt(g,'IA',W/2,H/2+250,720,C.cob,{align:'center',a:.9});
+ const col=k=>E.outCubic(seg(lt,k*.07,k*.07+.25));const cvg=E.inExpo(seg(lt,1.0,1.38));
+ const P=(n)=>{const x=lerp(n.x,W/2,cvg),y=lerp(n.y,H/2,cvg);return[x,y]};
+ g.save();g.lineWidth=5;NET.e.forEach(([a,b,rv])=>{const k=Math.min(col(a.c),col(b.c));if(k<=0)return;const [ax,ay]=P(a),[bx,by]=P(b);const kk=col(a.c+.5);g.strokeStyle=C.cl;g.globalAlpha=.7*(1-cvg*.7);g.beginPath();g.moveTo(ax,ay);g.lineTo(lerp(ax,bx,kk),lerp(ay,by,kk));g.stroke();
+  // pulso
+  const ph=((lt*1.6+rv*3)%1);if(lt>.5&&ph<1&&cvg<.6){g.globalAlpha=1;g.fillStyle=C.ice;g.beginPath();g.arc(lerp(ax,bx,ph),lerp(ay,by,ph),7,0,7);g.fill()}});g.restore();
+ NET.n.forEach(n=>{const k=col(n.c);if(k<=0)return;const [x,y]=P(n);const lit=((Math.floor(lt*6)+n.k*3+n.c)%5===0)&&lt>.4;g.fillStyle=lit?C.ice:C.cl;const r=(lit?22:15)*k;g.fillRect(x-r/2*1.2,y-r/2*1.2,r*1.2,r*1.2)});
+ corners(g,C.cl,.5)}
+
+// ---------- S5: marca (6.4 – 8.2)
+function s5(g,lt){g.fillStyle=C.cob;g.fillRect(0,0,W,H);grid(g,C.cl,.22);
+ const nameW=measure(g,'Fioravante',150),total=290+70+nameW,x0=(W-total)/2,cy=H/2;
+ const pk=E.outBack(seg(lt,.1,.5)),sz=290*pk;
+ const slide=E.inOutCubic(seg(lt,.45,.9));const mcx=lerp(W/2,x0+145,slide);
+ g.save();g.translate(mcx,cy);g.fillStyle=C.ice;g.fillRect(-sz/2,-sz/2,sz,sz);
+ if(pk>0){const fs=118*pk,gw=measure(g,'GF',118)*pk-0.04*118*pk,dot=.17*fs,gap=.08*fs,tw=gw+gap+dot,sx=-tw/2;
+  g.save();g.font=`800 ${fs}px Archivo`;g.fontStretch='expanded';g.letterSpacing=(-0.04*fs)+'px';g.fillStyle=C.cob;g.textBaseline='alphabetic';g.fillText('GF',sx,fs*.36);g.restore();
+  g.fillStyle=C.cob;g.fillRect(sx+gw+gap,fs*.36-dot,dot,dot)}
+ g.restore();
+ const nk=E.outExpo(seg(lt,.85,1.3));g.save();g.beginPath();g.rect(x0+360,cy-170,nameW+40,340);g.clip();
+ txt(g,'Gabriel',x0+360,cy-14+lerp(320,0,nk),150,C.ice);txt(g,'Fioravante',x0+360,cy+130+lerp(320,0,nk),150,C.ice);g.restore();
+ const tk=E.outCubic(seg(lt,1.15,1.5));txt(g,'Economia · Geopolítica · Cripto · Trading · IA',x0+362,cy+222,44,C.ice,{geist:1,w:500,a:.9*tk});
+ corners(g,C.ice,.5*seg(lt,.2,.6))}
+
+// ---------- render principal
+function glitch(src,dst,amt,seed){const r=rng(seed);let y=0;while(y<H){const h=24+Math.floor(r()*90);const dx=(r()-.5)*amt*(r()>.55?1:.15);dst.drawImage(src,0,y,W,h,dx,y,W,h);y+=h}}
+function render(t){
+ const sc=[[0,.4,s0],[.4,2.2,s1],[2.2,3.4,s2],[3.4,5.0,s3],[5.0,6.4,s4],[6.4,DUR+1,s5]];
+ let s=sc.find(x=>t>=x[0]&&t<x[1])||sc[sc.length-1];
+ const lt=t-s[0];
+ octx.setTransform(1,0,0,1,0,0);octx.clearRect(0,0,W,H);
+ const [sx,sy]=shake(t);octx.save();octx.translate(sx,sy);octx.fillStyle=octx.fillStyle;s[2](octx,lt);octx.restore();
+ if(s[2]===s3)s3flash(octx,lt);
+ // transição: faixa cobalto cobre a tela no fim da S4 (colapso) e some na S5
+ if(s[2]===s4){const k=E.inExpo(seg(lt,1.32,1.4));if(k>0){octx.fillStyle=C.cob;octx.fillRect(0,0,W,H)}}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+ // glitch na batida do urso e no colapso
+ let amt=0;if(s[2]===s3){const d=lt-.5;if(d>0&&d<.3)amt=140*(1-d/.3)}
+ if(amt>0){glitch(off,ctx,amt,Math.floor(t*FPS))}else ctx.drawImage(off,0,0);
+}
+window.render=render;window.DUR=DUR;window.FPS=FPS;
+window.ready=(async()=>{await document.fonts.load('800 100px Archivo');await document.fonts.load('500 40px Geist');await document.fonts.ready;render(0)})();
+</script></body></html>

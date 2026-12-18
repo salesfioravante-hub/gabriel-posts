@@ -64,3 +64,9 @@ Avatar, logos claro/escuro e banner agora usam a foto de perfil do Gabriel com a
 - Foto-fonte: `src/assets/gabriel-1200.png` (fica fora do git, `.gitignore`), recorte da foto original em alta resolução enviada pelo Gabriel em 18/12/2026. Para trocar a foto, substituir esse arquivo e rodar `node render.js`.
 - Thumbnails (cobalt, ice, ink): foto à direita (520 px, recorte `src/assets/gabriel-thumb.png`, fora do git), número + frase à esquerda. Texto de exemplo: "5 sistemas no mini dólar".
 - Watermark, abertura, tela final, terço inferior e shorts seguem com o monograma "GF." (leitura em tamanho pequeno).
+
+## Intro do vídeo (18/12/2026)
+`out/intro-gabriel-fioravante.mp4`: 8,2 s, 1920×1080, 30 fps, com áudio sintetizado (sem direito autoral). Sem rosto.
+Roteiro visual: quadrado cobalto explode → TOURO + velas subindo ("ALTA") → gota de petróleo cai na linha de preço ("PETRÓLEO") → URSO + queda ("CRISE") → duelo touro x urso → rede neural ("IA") colapsa → marca GF. + nome + tagline.
+Fonte: `intro/` (`intro.html` animação em canvas, `heads.js` cabeças em facetas, `audio.py` trilha). Para regenerar: `node intro/frames.js /tmp/fr && python3 intro/audio.py /tmp/intro.wav` e montar com ffmpeg (`-framerate 30 -i f%04d.png -i intro.wav -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac`).
+Recomendação: não abrir o vídeo com a intro. Gancho de 10–15 s primeiro, depois a intro (ou uma versão de 3–4 s).
