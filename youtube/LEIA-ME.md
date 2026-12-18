@@ -27,14 +27,24 @@ Arquivos prontos em `out/`, fontes editáveis em `src/` (HTML). Para gerar de no
 
 **Handle sugerido:** @gabrielfioravante (confira se está livre; o do Instagram é @gabriel.fioravante)
 
-**Descrição:**
-Economia, geopolítica, cripto, trading e inteligência artificial aplicada ao mercado financeiro, com processo e prática. Sou trader e professor. Aqui eu mostro como eu testo ideias, como leio o mercado e como uso IA para trabalhar melhor.
+**Descrição (cole inteira; as duas primeiras linhas aparecem antes do "mais"):**
+```
+Economia, geopolítica, cripto, trading e IA aplicada ao mercado financeiro. Sem promessa de ganho fácil: eu mostro o processo, os testes e o que sobrou.
 
-Vídeos novos toda semana. Playlists: Economia e geopolítica · Cripto · Trading · IA no mercado.
+Sou Gabriel Fioravante, trader e professor. Opero mini dólar, mini índice, forex e cripto, e acompanho o que move esses mercados: juros, bancos centrais, guerras, eleições, petróleo e dólar.
+
+O que você encontra aqui:
+• Economia e geopolítica: como um fato do mundo chega ao preço, em linguagem de operador
+• Trading: backtests, risco e rotina, com os números na tela e os limites de cada teste
+• Cripto: Bitcoin e o resto, com método
+• IA no mercado: como usar IA para pesquisar, testar e organizar o trabalho
 
 Instagram: @gabriel.fioravante
 
-Conteúdo educacional, sem recomendação de investimento. Operar contratos futuros, forex e criptoativos envolve risco de perdas, inclusive acima do capital investido. Resultados passados não garantem resultados futuros.
+Conteúdo educacional. Não é recomendação de investimento. Operar contratos futuros, forex e criptoativos envolve risco de perdas, inclusive acima do capital investido. Resultados de backtest e resultados passados não garantem resultados futuros.
+```
+
+**Frase curta (bio do Instagram, assinatura, link):** Economia, geopolítica, cripto, trading e IA. Processo, teste e risco.
 
 **Palavras-chave do canal:** trading, day trade, mini dólar, mini índice, forex, bitcoin, cripto, economia, geopolítica, inteligência artificial, backtest, mercado financeiro
 
