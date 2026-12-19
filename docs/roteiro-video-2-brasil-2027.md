@@ -33,6 +33,12 @@ Alternativas: "Brasil 2027: o que muda no seu dinheiro depois desta semana" · "
 
 *Tela:* gráficos de 2026 (dólar, Selic, Ibovespa) vindos do arquivo de dados.
 
+### 2:00 2026 em números (2 slides novos no deck; dados de `docs/youtube-dados-economia-2026.md`, 18/12/2026)
+- Variação no ano: Brent **+48,75%**, WTI **+41,18%**, DXY **+8,30%**, dólar/real **+3,67%**, Ibovespa **+2,44%**, Bitcoin **−47,77%**.
+- Mensagem: petróleo e dólar global fizeram o grosso do movimento; o real e a Bolsa andaram pouco. É por isso que "choque externo" é um cenário de 2027.
+- Selic: 15,00% em janeiro → 13,75% em setembro (cinco cortes de 0,25 em mar, abr, jun, ago e set), parada em nov e dez.
+- **[conferir]** Bitcoin e Brent em segunda fonte; fechamento de 2025 do dólar/real contra a PTAX.
+
 ---
 
 ## 3:00 A semana, decisão por decisão
