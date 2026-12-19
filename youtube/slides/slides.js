@@ -53,10 +53,15 @@ addEventListener('keydown',e=>{
  else if(k==='s'||k==='S')openSpeaker();
  else if(k==='n'||k==='N')document.body.classList.toggle('shownotes');
  else if(k==='v'||k==='V')document.body.classList.toggle('verify');
+ else if(k==='c'||k==='C')copyPrompts();
  else if(/\d/.test(k)){buf+=k}
  else if(k==='Enter'&&buf){}
  if(buf&&k==='Enter'){go(parseInt(buf)-1);buf=''}
 });
+function copyPrompts(){const ps=[...slides[cur].querySelectorAll('.prompt')].map(p=>p.innerText.trim());if(!ps.length)return toast('sem prompt neste slide');const tx=ps.join('\n\n');const ok=()=>toast('prompt copiado'+(ps.length>1?' ('+ps.length+')':''));
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tx).then(ok,()=>fb(tx,ok));else fb(tx,ok)}
+function fb(tx,ok){const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('não copiou')}a.remove()}
+function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
 addEventListener('keyup',e=>{if(e.key==='Enter'&&buf){go(parseInt(buf)-1);buf=''}});
 stage.addEventListener('click',e=>{if(e.clientX<innerWidth*0.2)prev();else next()});
 addEventListener('resize',fit);

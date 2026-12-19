@@ -50,10 +50,14 @@
 <div class="live">AO VIVO</div>
 <div class="tag">Ponto 1 · passo 1: a ideia, crua</div>
 <h2 class="d" style="margin-top:30px;max-width:1200px">Cole no Claude.</h2>
-<div class="prompt f mt2" style="font-size:36px">No mini dólar, em gráfico de 5 min, entre 10h e 16h40: compro quando o candle fecha abaixo da banda inferior do VWAP de 2 desvios; vendo quando fecha acima da superior. Alvo no VWAP, stop de 1,5 ATR. Zero tudo às 17h30. Escreva em Pine Script v5.</div>
+<div class="prompt f mt2" style="font-size:29px">Escreva em Pine Script v5 uma estratégia para o WDO, gráfico de 5 min.
+Entrada: compra quando o candle fecha abaixo da banda inferior do VWAP de 2 desvios; venda quando fecha acima da superior.
+Saída: alvo no VWAP; stop de 1,5 ATR. Janela 10h–16h40; zerar tudo às 17h30. 1 contrato.
+Execute na abertura do candle seguinte ao sinal. Custos e valor do ponto como parâmetros editáveis (padrão zero).
+Antes do código, liste o que você assumiu sem eu ter dito.</div>
 <div class="band f" style="margin-top:40px">Depois: cole o código no TradingView e rode. Mostre o gráfico.</div>
 <div class="foot"><span>É a regra do VWAP do vídeo de terça</span><span></span></div>
-<aside class="notes"><p>Mostre que a regra cabe em 3 linhas e o código sai em segundos. <strong>Ainda não confie no resultado.</strong></p></aside>
+<aside class="notes"><p>Mostre que a regra cabe em 5 linhas (entrada, saída, stop, execução, custos) e o código sai em segundos. Tecla C copia o prompt. <strong>Ainda não confie no resultado.</strong></p></aside>
 </section>
 
 <section class="slide" data-title="1b) Audite o teste" data-time="5:00">
@@ -61,7 +65,9 @@
 <div class="live">AO VIVO</div>
 <div class="tag">Ponto 1 · passo 2: a auditoria</div>
 <h2 class="d" style="margin-top:30px;max-width:1200px">Agora peça que ele critique o próprio código.</h2>
-<div class="prompt f mt2" style="font-size:34px">Revise o código que você escreveu. Responda: (1) em qual candle cada ordem é executada? (2) qual custo por operação está embutido? (3) qual é o valor de cada ponto no WDO? (4) que erros de antecipação (look-ahead) podem existir? (5) o contrato contínuo tem problema de rolagem? Mostre as linhas do código que respondem cada item.</div>
+<div class="prompt f mt2" style="font-size:30px">Revise o código que você escreveu e responda, mostrando as linhas que sustentam cada resposta:
+(1) em qual candle cada ordem é executada? (2) que custo por operação está embutido? (3) qual o valor do ponto no WDO? (4) onde pode haver look-ahead? (5) o contrato contínuo tem problema de rolagem?
+Por fim: o que você não consegue saber só olhando o código e eu preciso conferir?</div>
 <div class="foot"><span>Cole este prompt e leia a resposta em voz alta</span><span></span></div>
 <aside class="notes"><p>Mostre o que ele pega <strong>e o que você precisa conferir</strong>. Pontos reais do teste do vídeo 1: custo zero por padrão; valor do ponto (WDO R$ 10, WIN R$ 0,20: errar multiplica por 50); contrato contínuo sem ajuste de rolagem; amostra de ~4 meses (a IA não sabe do limite do seu plano).</p></aside>
 </section>
@@ -100,9 +106,9 @@
 <div class="gf">GF<b></b></div>
 <div class="live">AO VIVO</div>
 <div class="tag">Ponto 2 · anexe o CSV e pergunte</div>
-<div class="prompt f" style="margin-top:100px;font-size:32px"><b>1.</b> Tenho N operações no WIN e WDO (anexo). Calcule: win rate, payoff (ganho médio ÷ perda média), resultado por faixa de horário (9–10h, 10–12h, 12–14h, 14–17h), resultado por setup e os 10 piores trades. Mostre as contas e o código que usou.</div>
-<div class="prompt f mt1" style="font-size:32px"><b>2.</b> Desafie a conclusão: a diferença entre as faixas de horário é estatisticamente relevante ou pode ser sorte? Qual amostra mínima eu precisaria?</div>
-<div class="prompt f mt1" style="font-size:32px"><b>3.</b> Em quais dias operei mais de X vezes ou perdi mais de Y? O que acontece na operação seguinte a uma perda? Há sinal de overtrading ou de operar para recuperar?</div>
+<div class="prompt f" style="margin-top:100px;font-size:29px"><b>1.</b> Anexei N operações do WIN e do WDO. Calcule win rate, payoff (ganho médio ÷ perda média), resultado por faixa de horário (9–10h, 10–12h, 12–14h, 14–17h), resultado por setup e os 10 piores trades. Mostre as contas e o código.</div>
+<div class="prompt f mt1" style="font-size:29px"><b>2.</b> Desafie a conclusão: a diferença entre as faixas pode ser sorte? Qual amostra mínima eu precisaria para confiar?</div>
+<div class="prompt f mt1" style="font-size:29px"><b>3.</b> Em quais dias operei mais de X vezes ou perdi mais de Y? O que acontece na operação seguinte a uma perda? Há sinal de overtrading ou de operar para recuperar?</div>
 <div class="foot"><span>A pergunta 2 é a mais importante</span><span></span></div>
 <aside class="notes"><p>Mostre tabelas por horário/setup, os piores trades. Depois a pergunta 2: ela te contraria.</p></aside>
 </section>
@@ -133,9 +139,9 @@
 <div class="gf">GF<b></b></div>
 <div class="live">AO VIVO</div>
 <div class="tag">Ponto 3 · cole o calendário do dia</div>
-<div class="prompt f" style="margin-top:90px;font-size:32px"><b>1.</b> Hoje é [data]. Estes são os eventos: [cole a lista]. Para cada um: horário de Brasília, importância e por que importa para o WDO e o WIN. Ordene por horário. <b>Marque o que eu preciso conferir na fonte oficial.</b></div>
-<div class="prompt f mt1" style="font-size:32px"><b>2.</b> [cole 2 ou 3 manchetes] Resuma em 5 linhas o que mudou desde ontem para dólar, juros e petróleo. Separe fato de interpretação. Diga o que você não sabe.</div>
-<div class="prompt f mt1" style="font-size:32px"><b>3.</b> Se o dado vier acima/abaixo da expectativa, o que costuma ocorrer com DXY e dólar/real? Isso é padrão histórico, não garantia. Diga a incerteza.</div>
+<div class="prompt f" style="margin-top:90px;font-size:29px"><b>1.</b> Hoje é [data]. Estes são os eventos: [cole a lista]. Para cada um: horário de Brasília, importância e por que importa para WDO e WIN. Ordene por horário. <b>Marque o que eu preciso conferir na fonte oficial.</b></div>
+<div class="prompt f mt1" style="font-size:29px"><b>2.</b> [cole 2 ou 3 manchetes] Resuma em 5 linhas o que mudou desde ontem para dólar, juros e petróleo. Separe fato de interpretação e diga o que você não sabe.</div>
+<div class="prompt f mt1" style="font-size:29px"><b>3.</b> Se o dado vier acima ou abaixo do esperado, o que costuma acontecer com DXY e dólar/real? Isso é padrão histórico, não garantia: diga o grau de incerteza.</div>
 <div class="foot"><span>Fonte do calendário: TradingView ou site oficial</span><span></span></div>
 <aside class="notes"><p>Se tiver uma fonte ligada ao Claude (calendário/notícias), ótimo; senão você cola o texto. A IA <strong>não tem preço em tempo real</strong> sem ferramenta: se ela disser "o dólar está em X", pergunte de onde veio.</p></aside>
 </section>
