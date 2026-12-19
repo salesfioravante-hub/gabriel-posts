@@ -139,7 +139,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 ### 19:00 A confirmação no mini índice (WIN)
 - Mesma regra, mesmo período, 1 contrato (R$ 0,20 por ponto): 261 operações, 47,1% de acerto, fator 1,15, **+R$ 2.359** antes dos custos, queda R$ 1.884. Comprado +R$ 585, vendido +R$ 1.774.
 - Positivo, mas fator menor que no dólar. E no período o índice caiu, o que ajuda a venda.
-- ORB e pullback também perderam no WIN. O gap no WIN ainda não rodou (limite diário do TradingView): diga "falta este" e que sai em um próximo vídeo.
+- ORB e pullback também perderam no WIN. Gap no WIN (rodado em 19/12): +R$ 1.092 antes dos custos, 68 operações, fator 1,20; comprado +R$ 1.567, vendido −R$ 475. Positivo, ao contrário do dólar (−R$ 1.530); amostra pequena, hipótese.
 
 ---
 
@@ -152,7 +152,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Quatro meses, 206 operações: amostra pequena.
 - Backtest nunca replica o preenchimento real (fila, pregão rápido, notícia).
 - Não é recomendação de investimento. Eu não opero isto como está; estou estudando.
-- Próximos passos: (a) rodar o WIN completo; (b) variar de forma controlada o VWAP (1,5 desvio, 2,5 desvios, filtro de dia de tendência), **com um período reservado só para validar**; (c) mais dados quando o plano permitir.
+- Próximos passos: (a) validar fora da amostra; (b) variar de forma controlada o VWAP (1,5 desvio, 2,5 desvios, filtro de dia de tendência), **com um período reservado só para validar**; (c) mais dados quando o plano permitir.
 - Pergunta para o chat: "qual sistema você quer ver testado na sequência?"
 
 ## 23:30 Fecho
@@ -166,7 +166,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 ## Checklist de gravação
 - [ ] "Antes dos custos" dito e escrito em todo número.
 - [ ] Prints: 2 dias do VWAP (ganho e perda), 1 dia de ORB falso, tabela final.
-- [ ] WIN gap citado como pendente.
+- [ ] WIN gap: +R$ 1.092 (68 op., fator 1,20), citar como hipótese.
 - [ ] CTA BFR validado. Aviso de risco na descrição.
 - [ ] Gancho e, depois, a intro (recomendo gancho de 10–15 s, intro curta e conteúdo).
 
