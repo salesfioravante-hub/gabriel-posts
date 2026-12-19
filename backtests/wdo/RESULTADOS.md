@@ -37,10 +37,10 @@ Mesmos sistemas e parâmetros, com os limiares em pontos escalados (faixa mínim
 | 1 | Rompimento da faixa de abertura | 89 | 43,8% | 0,83 | −R$ 1.907 | R$ 4.772 |
 | 2 | Pullback na média | 259 | 34,7% | 0,87 | −R$ 2.215 | R$ 4.130 |
 | 3 | **Reversão no desvio do VWAP** | 261 | 47,1% | **1,15** | **+R$ 2.359** | R$ 1.884 |
-| 4 | Retorno do gap | não rodado | | | | |
+| 4 | Retorno do gap (≥ 0,15%) | 68 | 48,5% | 1,20 | +R$ 1.092 | R$ 2.963 |
 | 5 | Pivot Point | 79 | 49,4% | 1,25 | +R$ 1.638 | R$ 2.485 |
 
-- **Gap no WIN:** não foi rodado, a cota diária de chamadas do TradingView acabou. O código está pronto em `backtests/win/s4-gap.pine`.
+- **Gap no WIN (rodado em 19/12/2026):** 68 operações, fator 1,20, **+R$ 1.092** antes dos custos, queda R$ 2.963. Comprado +R$ 1.567 (31 operações, fator 1,99); vendido −R$ 475 (37 operações, fator 0,88). Ao contrário do dólar (−R$ 1.530), o gap ficou positivo no índice, mas o ganho vem só das compras de gap de baixa, a amostra é pequena (68) e o período teve o índice em queda. Tratar como hipótese. Sem filtro de dia de rolagem (o WDO pula os dias 1 a 3; o WIN rola de dois em dois meses e não tem filtro equivalente no código), então gaps de troca de contrato podem ter entrado. O arquivo `backtests/win/s4-gap.pine` estava sem a linha de entrada e não compilava; foi corrigido antes desta rodada.
 - **VWAP:** positivo nos dois lados (comprado +R$ 585, vendido +R$ 1.774). Fator menor que no dólar (1,15 contra 1,37).
 - **Pivot Point:** positivo no WIN, negativo no WDO. Todo o ganho vem do **vendido** (+R$ 2.464, fator 1,89, 39 operações); o comprado perdeu R$ 826. Amostra pequena e limiar escolhido por mim. Tratar como hipótese, não como resultado.
 - **ORB e pullback:** negativos também no WIN.

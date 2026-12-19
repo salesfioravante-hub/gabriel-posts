@@ -13,6 +13,7 @@ if newDay
     done := false
 gap = dayOpen - prevClose
 thr = prevClose * 0.0015
+if not done and tmin >= 555 and tmin < 720 and not na(gap) and strategy.position_size == 0
     if gap > thr
         stp := close + gap
         strategy.entry("S", strategy.short)
