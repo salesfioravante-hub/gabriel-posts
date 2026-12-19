@@ -1,0 +1,174 @@
+<section class="slide cobalt" data-title="Capa / gancho" data-time="0:00">
+<!--GF-->
+<div class="tag">IA no mercado financeiro</div>
+<div class="d" style="position:absolute;left:100px;top:170px;font-size:170px;line-height:.95;max-width:1700px">Meu plano de trading de 2027, feito com IA.</div>
+<div class="d f" style="position:absolute;left:100px;top:700px;font-size:60px;line-height:1.1;max-width:1600px">Regras, risco e diário.<br>A IA escreve. As regras são minhas.</div>
+<div class="foot"><span>Gabriel Fioravante</span><span></span></div>
+<aside class="notes"><p><strong>GANCHO (seu).</strong> Sugestão: "A maioria dos traders começa o ano com meta de lucro e sem plano. Vou montar o meu agora, com a IA, em tempo real. E mostrar onde ela erra."</p></aside>
+</section>
+
+<section class="slide" data-title="A regra do vídeo" data-time="0:45">
+<!--GF-->
+<div class="tag">Princípio</div>
+<h2 class="d" style="margin-top:30px">A IA escreve o plano.<br><span class="cb">A decisão é sua.</span></h2>
+<div class="grid g3" style="margin-top:60px;gap:30px">
+<div class="card f"><h4>IA faz bem</h4><p>Perguntar, organizar, calcular, escrever a planilha, resumir o diário.</p></div>
+<div class="card f"><h4>IA faz mal</h4><p>Escolher o seu risco, prometer retorno, validar sozinha o que ela mesma escreveu.</p></div>
+<div class="card f hl"><h4>Meu uso</h4><p>Ela pergunta, eu respondo e confiro. Toda conta importante eu refaço na mão.</p></div>
+</div>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Frase-chave: "Se eu não consigo explicar a regra, ela não entra no plano."</p></aside>
+</section>
+
+<section class="slide" data-title="As 5 partes" data-time="1:30">
+<!--GF-->
+<div class="tag">Estrutura do plano</div>
+<h2 class="d" style="margin-top:30px">Cinco partes.</h2>
+<ul class="rules" style="margin-top:40px;max-width:1650px;font-size:46px">
+<li class="f"><b>Processo:</b> o que eu faço, em que ativo, em que horário.</li>
+<li class="f"><b>Risco:</b> quanto posso perder por operação, por dia e por semana.</li>
+<li class="f"><b>Setups:</b> as regras de entrada e saída, escritas para serem testadas.</li>
+<li class="f"><b>Diário:</b> o que aconteceu, com data, resultado e se segui o plano.</li>
+<li class="f"><b>Revisão:</b> todo mês e todo trimestre, com números.</li>
+</ul>
+<div class="foot"><span>Modelo em planilha na descrição</span><span></span></div>
+<aside class="notes"><p>Mostre a planilha plano-de-trading-2027.xlsx já aberta: cada aba é uma parte. Planilha com dados de exemplo.</p></aside>
+</section>
+
+<section class="slide" data-title="Meta de processo" data-time="2:30">
+<!--GF-->
+<div class="tag">Parte 1 · Processo</div>
+<h2 class="d" style="margin-top:30px">Meta de processo, não de reais.</h2>
+<div class="grid g2" style="margin-top:50px;gap:36px">
+<div class="card f"><h4 style="color:#C2362B">Evite</h4><p style="font-size:38px">"Ganhar R$ 10 mil por mês."</p><p class="muted mt1">Você não controla o resultado do mercado.</p></div>
+<div class="card f hl"><h4>Prefira</h4><p style="font-size:38px">"Seguir o plano em 90% das operações. Registrar 100%."</p><p class="muted mt1">Você controla a execução.</p></div>
+</div>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Se a IA propuser uma meta de retorno, mostre e apague: "ela sugeriu, eu não aceitei".</p></aside>
+</section>
+
+<section class="slide" data-title="Prompt 1: entrevista" data-time="3:30">
+<!--GF-->
+<div class="live">AO VIVO</div>
+<div class="tag">Parte 3 · Setups · prompt 1</div>
+<h2 class="d" style="margin-top:30px;max-width:1300px">Deixe a IA te entrevistar.</h2>
+<div class="prompt f mt2" style="font-size:30px">Você vai me ajudar a escrever as regras do meu setup de day trade. Faça uma pergunta por vez e espere minha resposta.
+Continue até cada regra ficar testável: entrada, saída, stop, horário, ativo, condições para NÃO operar.
+Se eu responder algo vago, peça um número ou um exemplo.
+No fim, devolva as regras numeradas e liste o que ficou ambíguo.
+Não sugira metas de lucro.</div>
+<div class="band f" style="margin-top:40px">Responda com o que você já opera. A IA organiza.</div>
+<div class="foot"><span>Tecla C copia o prompt</span><span></span></div>
+<aside class="notes"><p>Responda 3 ou 4 perguntas ao vivo (use o VWAP do vídeo de terça como exemplo). O ponto é mostrar que ela empurra você para regras testáveis.</p></aside>
+</section>
+
+<section class="slide" data-title="Risco: fórmulas" data-time="5:30">
+<!--GF-->
+<div class="tag">Parte 2 · Risco</div>
+<h2 class="d" style="margin-top:30px">Quatro contas.</h2>
+<ul class="rules" style="margin-top:36px;max-width:1700px;font-size:42px">
+<li class="f"><b>Risco por operação (R$)</b> = capital × % de risco</li>
+<li class="f"><b>Risco por contrato (R$)</b> = stop em pontos × valor do ponto + custos</li>
+<li class="f"><b>Contratos</b> = risco por operação ÷ risco por contrato, arredondado para baixo</li>
+<li class="f"><b>Parada do dia</b> = limite diário em R$. Bateu, encerrou.</li>
+</ul>
+<div class="band f" style="margin-top:44px">Valor do ponto: WDO R$ 10 · WIN R$ 0,20.</div>
+<div class="foot"><span>O percentual de risco é decisão sua, não da IA</span><span></span></div>
+<aside class="notes"><p>Deixe claro: o percentual é seu. Não diga um número "certo".</p></aside>
+</section>
+
+<section class="slide" data-title="Risco: exemplo" data-time="7:00">
+<!--GF-->
+<div class="tag">Exemplo numérico · dados de exemplo, não é recomendação</div>
+<h2 class="d" style="margin-top:30px">Conta de exemplo.</h2>
+<div class="grid g4" style="margin-top:44px;gap:24px">
+<div class="card kpi f"><div class="big" style="font-size:50px;white-space:nowrap">R$ 10.000</div><div class="lbl">capital de exemplo</div></div>
+<div class="card kpi f"><div class="big" style="font-size:64px">1%</div><div class="lbl">risco por operação (exemplo)</div></div>
+<div class="card kpi f"><div class="big" style="font-size:64px">5 pts</div><div class="lbl">stop no WDO (exemplo)</div></div>
+<div class="card kpi f hl"><div class="big cb" style="font-size:64px">2</div><div class="lbl">contratos</div></div>
+</div>
+<div class="d f" style="font-size:44px;margin-top:50px;line-height:1.2">R$ 10.000 × 1% = R$ 100 · 5 pts × R$ 10 = R$ 50 por contrato · R$ 100 ÷ R$ 50 = <span class="cb">2</span></div>
+<div class="foot"><span class="vf">conferir a conta na mão</span><span class="stamp">Exemplo ilustrativo</span></div>
+<aside class="notes"><p>Refaça a conta na tela com a calculadora, na frente do espectador. Diga: "números de exemplo, o seu risco é decisão sua".</p></aside>
+</section>
+
+<section class="slide" data-title="Prompt 2: calculadora" data-time="8:30">
+<!--GF-->
+<div class="live">AO VIVO</div>
+<div class="tag">Parte 2 · Risco · prompt 2</div>
+<h2 class="d" style="margin-top:30px;max-width:1300px">Peça a calculadora, depois confira.</h2>
+<div class="prompt f mt2" style="font-size:29px">Monte uma planilha de gerenciamento de risco para day trade de mini dólar (R$ 10 por ponto) e mini índice (R$ 0,20 por ponto).
+Entradas editáveis: capital, % de risco por operação, stop em pontos, custo por contrato (ida e volta), limite diário e semanal.
+Saídas: risco em R$, risco por contrato, número de contratos (arredondado para baixo), quantos stops até o limite diário.
+Mostre as fórmulas. Use os números de exemplo: capital 10.000, risco 1%, stop 5 pontos.
+Não sugira valores de risco.</div>
+<div class="band f" style="margin-top:36px">Confira: a IA disse 2 contratos? Refaça na mão.</div>
+<div class="foot"><span>Tecla C copia o prompt</span><span></span></div>
+<aside class="notes"><p>Se a IA errar uma conta, mostre. Isso é o conteúdo.</p></aside>
+</section>
+
+<section class="slide" data-title="Diário" data-time="10:00">
+<!--GF-->
+<div class="tag">Parte 4 · Diário</div>
+<h2 class="d" style="margin-top:30px">Nove colunas.</h2>
+<div class="grid g3" style="margin-top:40px;gap:22px">
+<div class="card f"><h4>1 · Data</h4></div><div class="card f"><h4>2 · Ativo</h4></div><div class="card f"><h4>3 · Setup</h4></div>
+<div class="card f"><h4>4 · Horário</h4></div><div class="card f"><h4>5 · Lado</h4></div><div class="card f"><h4>6 · Resultado (R$)</h4></div>
+<div class="card f"><h4>7 · Seguiu o plano?</h4></div><div class="card f"><h4>8 · Emoção</h4></div><div class="card f hl"><h4>9 · Nota</h4></div>
+</div>
+<div class="foot"><span>Coluna 7 é a mais importante</span><span></span></div>
+<aside class="notes"><p>A coluna "seguiu o plano?" separa erro de execução de azar. Mostre na planilha.</p></aside>
+</section>
+
+<section class="slide" data-title="Prompt 3: revisão" data-time="11:00">
+<!--GF-->
+<div class="live">AO VIVO</div>
+<div class="tag">Parte 5 · Revisão · prompt 3</div>
+<h2 class="d" style="margin-top:30px;max-width:1300px">Revisão com a IA, sem bajulação.</h2>
+<div class="prompt f mt2" style="font-size:29px">Vou colar meu diário de trading do mês (CSV). Analise:
+1) resultado total, taxa de acerto e payoff;
+2) resultado das operações em que segui o plano versus as que não segui;
+3) resultado por setup e por faixa de horário;
+4) o que mais se repete nos meus erros.
+Depois, DESAFIE a sua própria conclusão: o que nos dados contraria o que você acabou de dizer, e qual é o tamanho da amostra?
+Não dê conselho de investimento. Apenas descreva os dados.</div>
+<div class="foot"><span>Use dados de exemplo na gravação</span><span></span></div>
+<aside class="notes"><p>Cole as 5 linhas de EXEMPLO da planilha. Mostre que, com pouca amostra, a IA deve avisar.</p></aside>
+</section>
+
+<section class="slide" data-title="Onde a IA exagera" data-time="12:30">
+<!--GF-->
+<div class="tag">Honestidade</div>
+<h2 class="d" style="margin-top:30px">Onde a IA exagera.</h2>
+<ul class="rules" style="margin-top:44px;max-width:1650px">
+<li class="f">Sugere metas de retorno irreais. <b>Apague.</b></li>
+<li class="f">Concorda com tudo que você diz. <b>Peça para ela discordar.</b></li>
+<li class="f">Conclui com pouca amostra. <b>Pergunte quantas operações.</b></li>
+<li class="f">Erra conta com confiança. <b>Refaça na mão.</b></li>
+</ul>
+<div class="foot"><span></span><span></span></div>
+<aside class="notes"><p>Se algum desses acontecer ao vivo, é o melhor exemplo do vídeo.</p></aside>
+</section>
+
+<section class="slide" data-title="Entrega" data-time="13:30">
+<!--GF-->
+<div class="tag">Para você</div>
+<h2 class="d" style="margin-top:30px">O que você leva.</h2>
+<div class="grid g3" style="margin-top:50px;gap:30px">
+<div class="card f"><h4>Planilha</h4><p>Plano, risco, diário e revisão. Dados de exemplo, prontos para trocar.</p></div>
+<div class="card f"><h4>Os 3 prompts</h4><p>Entrevista, calculadora de risco e revisão.</p></div>
+<div class="card f hl"><h4>Comece por aqui</h4><p>Escreva uma regra sua e peça para a IA tornar testável.</p></div>
+</div>
+<div class="foot"><span class="vf">definir onde fica o link (descrição ou isca digital)</span><span></span></div>
+<aside class="notes"><p>Decida: planilha na descrição, ou como isca digital (lista de e-mails). Se for isca, ajuste este slide.</p></aside>
+</section>
+
+<section class="slide cobalt" data-title="Fecho e aviso" data-time="14:15">
+<!--GF-->
+<div class="tag">Fechamento</div>
+<div class="d" style="font-size:90px;margin-top:40px;max-width:1500px">Plano escrito vale mais que plano na cabeça.</div>
+<p class="f" style="font-size:44px;line-height:1.3;margin-top:40px;max-width:1500px">Se isso ajudou, se inscreva: toda semana eu testo uma ideia de trading, uma de economia e uma de IA.</p>
+<div class="f" style="position:absolute;left:120px;right:120px;bottom:130px;font-size:26px;line-height:1.4;border-top:2px solid #4a74f7;padding-top:20px;color:#dbe4ff">Conteúdo educacional. Os números são exemplos. Não é recomendação de investimento. Operar day trade envolve risco de perda do capital. A decisão e o risco são seus.</div>
+<div class="foot"><span>Gabriel Fioravante</span><span>Inscreva-se no canal</span></div>
+<aside class="notes"><p>Sem link de parceiro neste vídeo (conteúdo de processo). Se quiser CTA: um parceiro só, e só se o tema for o ativo dele.</p></aside>
+</section>
