@@ -154,3 +154,25 @@ BCB (nota do Copom 9/12 e ata 15/12) · Agência Brasil (orçamento, Cide, impos
 ## Descrição do vídeo (rascunho)
 O que o Brasil decidiu em dezembro de 2026, e o que isso significa para dólar, juros e Bolsa em 2027: Copom, pacote fiscal, Orçamento, tributos e escala 5x2.
 Fontes e datas na descrição. Conteúdo educacional, sem recomendação de investimento. Cenários não são previsões.
+
+---
+
+## Atualização de 19/12/2026 (fechamento de sexta, 18/12; sábado sem pregão)
+
+Fontes: UOL/Reuters, CNN Brasil, Valor, InfoMoney, Poder360, TV Brasil, Terra/Agência Brasil, Estadão Conteúdo. Os slides do vídeo 2 já refletem tudo abaixo (3 slides novos: **IFI**, **Sexta 18/12**, **Dólar 2027: projeções**).
+
+**Mercado (18/12):** dólar R$ 5,6593 (−0,33% no dia, −1,59% na semana); Ibovespa 165.061 (+0,02%; −0,07% na semana); Brent (fev.) ≈ US$ 90 (+6% na semana); DXY ≈ 106,4 (+0,35%). Dólar/real no ano: +3,3% (era +3,67% com a barra do TradingView; usei o fechamento da imprensa). Mínima do ano ≈ R$ 4,89, máxima ≈ R$ 6,01.
+
+**Novo desde a última versão**
+- **BC (17/12, Relatório de Política Monetária):** PIB 2027 de 1,4% para **0,7%**; PIB 2026 de 1,8% para 1,7%; IPCA 2028 em 3,4% (antes 3,1%). Galípolo: "Subir juros não vai sensibilizar o Trump a abrir o Estreito de Ormuz". Próximos Copons: janeiro e março (analistas esperam manutenção).
+- **Fed:** subiu 25 pb em 9/12 (4,00–4,25%) e indicou novas altas em 2027. BCE subiu a 2,75% (17/12); BoE manteve 4,0% (5 a 4) sinalizando alta em fevereiro.
+- **Trabuco:** indicação confirmada pelo Planalto em 26/11; assume em janeiro de 2027 no lugar de Dario Durigan; saiu do conselho do Bradesco em 18/12; Lula o defendeu em 18/12. Indicações para a diretoria do BC ficam para 2027.
+- **Emendas:** R$ 68,7 bi (recorde); R$ 57,4 bi são individuais e de bancada. Lula (18/12): "praticamente um roubo" e "o Congresso tem mais dinheiro do que o governo". (Resolve a divergência 57,4 x 68,7 do roteiro.)
+- **IFI (18/12):** o ajuste melhora o primário em R$ 21,6 bi em 2027 (governo, na EC: R$ 42,7 bi); resultado necessário para estabilizar a dívida: 2,7% do PIB, contra −0,1% projetado; dívida bruta em 109,7% do PIB em 2037; PIB 2027 0,9%, Selic 12,25% no fim de 2027. Planejamento espera superávit de R$ 80 bi em 2027 com os gatilhos.
+- **Tesouro (PAF):** dívida pública federal pode chegar a R$ 11,5 tri no fim de 2027. Arrecadação federal de novembro: R$ 253,9 bi (recorde).
+- **STF (18/12, 7 a 3):** mantém a reforma tributária em 1/1/2027 (CBS, alíquota de referência 10,5%, substitui PIS/Cofins, transição até 2033).
+- **Salário mínimo:** R$ 1.621 → R$ 1.743 (+R$ 122), ainda a oficializar por decreto.
+- **Dólar no fim de 2027 (projeções de terceiros):** Focus 5,50 (mediana de 14/12), ASA 5,30, Nomad 5,60–5,70, C6 6,00, XP ≈ 5,50. Selic no fim de 2027: Focus 13%, XP 12,50%, IFI 12,25%, C6 13,75%. DI jan/27 13,65%, jan/28 13,59%.
+
+**Ainda a conferir antes de publicar:** se o Orçamento foi sancionado; Focus de 21/12; datas dos Copons de jan/mar; mandatos Aquino/Nilton David; imposto de 12% sobre exportação de petróleo (60 dias); lista exata de produtos da Lei 15.588.
+**Cuidado:** a IFI é uma avaliação entre outras; relate sem torcer. Lula x Congresso: relate a fala, sem opinar. Dólar 2027: são projeções de terceiros, não suas.

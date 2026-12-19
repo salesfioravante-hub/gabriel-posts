@@ -54,7 +54,7 @@ Criado em 18/12/2026 (sexta). **Aprovado pelo Gabriel em 18/12/2026: 3 vídeos d
 ## Rascunho das semanas seguintes (confirmar aos domingos)
 | Semana | Trading (ter) | Economia & Política (qua/qui) | IA para o trading (sáb) |
 |---|---|---|---|
-| 28/12–03/01 | "Os mesmos 5 sistemas no mini índice" (já temos 4 de 5 rodados; falta o Gap, rodando 19/12) | "O que olhar em 2027: juros, dólar e petróleo" (ou reativo) | "IA para resumir a agenda macro da semana em 10 minutos" |
+| 28/12–03/01 | "Mini índice: 3 dos 5 sistemas fecharam no azul" (5 de 5 rodados; ver `docs/youtube-proximos-3-roteiros.md`) | "O que muda em 1º de janeiro de 2027 no seu bolso" (ou reativo) | "Montei meu plano de trading de 2027 com IA" |
 | 04–10/01 | "Por que seu backtest mente: custos, slippage e amostra" | Reativo à primeira semana de 2027 (agenda a confirmar) | "Como pedir à IA para auditar seu diário de trades" |
 | 11–17/01 | "Mini dólar: em que horário cada sistema funciona?" (a testar) | Geopolítica e petróleo: "Por que ... " (tema a definir pela notícia) | "Alertas de preço com IA: do TradingView ao celular" |
 | 18–24/01 | Pivot/VWAP: o que muda com stop e alvo diferentes | Reativo | "IA lendo notícia: o que ela resume bem e o que inventa" |
