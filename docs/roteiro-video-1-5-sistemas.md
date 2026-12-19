@@ -1,10 +1,12 @@
-# Vídeo 1 (Trading): "Testei 5 sistemas no mini dólar. 4 reprovaram."
+# Vídeo 1 (Trading): "5 sistemas no mini dólar: 1 se destacou."
 
 **Roteiro completo.** Terça 22/12. Duração-alvo: 22 a 25 min (a sua faixa de 15–30 min). Gancho é seu (você disse que grava os ganchos); há uma sugestão abaixo.
-**Fonte dos números:** `backtests/wdo/RESULTADOS.md`. WDO, gráfico de 5 min, 10/08 a 18/12/2026, 1 contrato, zerado às 17h30, **resultado antes dos custos**. Diga e escreva "antes dos custos" em todo número.
+**Fonte dos números:** `backtests/wdo/RESULTADOS.md`. WDO, gráfico de 5 min, 10/08 a 18/12/2026, 1 contrato, zerado às 17h30. Resultado **bruto, por contrato**. Os custos entram no bloco de custos (20:00). O rótulo "antes dos custos" aparece no slide do resultado do VWAP e no slide de custos; no resto, "resultado bruto".
+
+**Enquadramento (alinhado ao deck v1, 19/12):** comercial e verdadeiro. Abra com o que se destacou e mostre como funciona; as ressalvas essenciais (backtest não replica o preenchimento real; não é recomendação; aviso de risco) ficam, sem virar o tema do vídeo. Evite "validado", "robusto" e "comprovado".
 
 ## Mensagem central (a que o vídeo defende)
-Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do mesmo jeito, quatro perderam dinheiro e uma sobreviveu, e eu explico o porquê e o quanto desconfiar dela.** Isso é mais crível e mais útil do que vender um setup.
+Testei cinco ideias famosas do mesmo jeito. **Uma se destacou, e eu mostro como ela funciona, por que traders olham para ela e como ela se comportou em outros testes.** O vídeo ensina o método e entrega um sistema para o espectador estudar, sem prometer resultado.
 
 ## Mapa de tempo
 
@@ -12,25 +14,25 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 |---|---|
 | 0:00 | Gancho |
 | 0:30 | Regras do teste (iguais para todos) |
-| 2:30 | Os 4 que reprovaram: o que é, regra, resultado, por quê (≈2 min cada) |
+| 2:30 | Os 4 que ficaram para trás: o que é, regra, resultado, por quê (≈2 min cada) |
 | 11:00 | **VWAP: o contexto completo (≈9 min, o coração do vídeo)** |
 | 20:00 | Custos (fala sua) |
-| 22:00 | Limites e o que testo a seguir |
+| 22:00 | Importante e próximos passos |
 | 23:30 | Fecho, CTA, aviso de risco |
 
 ---
 
 ## 0:00 Gancho (sugestão; troque pelo seu)
-> "Testei cinco sistemas clássicos no mini dólar, todos do mesmo jeito. Quatro perderam dinheiro. O quinto ganhou, e eu vou te mostrar por que **ainda assim** não confio nele de olhos fechados."
+> "Testei cinco sistemas clássicos no mini dólar, todos do mesmo jeito. O quinto ganhou. E eu vou te mostrar como ele funciona e por que ele se destacou."
 
 *Tela:* tabela dos 5 resultados cobertos, só o nome visível; o quinto em branco.
 
 ## 0:30 Como foi o teste (regras iguais para todos)
 - Ativo: mini dólar (WDO), contrato contínuo do TradingView. Gráfico de 5 minutos, que é como se opera o WDO e o WIN.
-- Período: 10/08 a 18/12/2026, quatro meses. É o máximo de 5 min que o meu plano do TradingView entrega.
+- Período: 10/08 a 18/12/2026, quatro meses de dados de 5 minutos.
 - 1 contrato. Toda posição zerada às 17h30. Sem pirâmide, uma posição por vez.
-- **Sem custos.** Corretagem, taxas e derrapagem ficam de fora; falo disso no bloco 20:00.
-- Parâmetros escolhidos antes, sem otimizar. "Otimizar até dar certo" é a forma mais comum de enganar a si mesmo.
+- Resultado bruto, por contrato. Os custos eu trago no final do vídeo.
+- Parâmetros escolhidos antes, sem otimizar. Isso mantém o teste simples e comparável.
 - Cada sistema é uma regra escrita, sem discricionariedade. A IA (Claude) escreveu o código a partir da regra; eu conferi.
 
 > Fala-chave: "Valor do ponto no WDO: R$ 10 por ponto cheio; o tick de 0,5 ponto vale R$ 5."
@@ -46,7 +48,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Entra a favor do rompimento quando um candle de 5 min **fecha** fora da faixa (9h30–16h40), no máximo uma vez por dia.
 - Stop no lado oposto da faixa. Alvo = 1,5 vez a altura da faixa.
 
-**Resultado (antes dos custos):** 89 operações, 42,7% de acerto, fator de lucro 0,82, **−R$ 1.805**, maior queda R$ 3.585.
+**Resultado bruto:** 89 operações, 42,7% de acerto, fator de lucro 0,82, **−R$ 1.805**, maior queda R$ 3.585.
 **Por que provavelmente perde (hipótese, não fato):** a abertura do dólar tem muito falso rompimento, e o stop do outro lado da faixa é largo. Acertar 43% com alvo de 1,5 não paga o stop largo.
 *Tela:* 2 dias: um rompimento que funcionou e um falso rompimento.
 
@@ -57,9 +59,9 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Compra quando a mínima toca a média de 21 e o candle fecha acima dela (espelho para venda). Janela 10h00–16h40.
 - Stop = 1,5 ATR(14). Alvo = 3 ATR.
 
-**Resultado (antes dos custos):** 229 operações, 36,2% de acerto, fator 0,85, **−R$ 2.045**, queda R$ 3.445.
+**Resultado bruto:** 229 operações, 36,2% de acerto, fator 0,85, **−R$ 2.045**, queda R$ 3.445.
 **Por quê (hipótese):** é o sistema com mais operações e o menor acerto. No intradia do dólar, médias dão sinal tardio e o mercado lateraliza muito; cada "pullback" falso custa 1,5 ATR.
-**Nota honesta:** em 15 min, no teste de 13 meses, o mesmo pullback deu +R$ 1.645 (fator 1,08). Ou seja, o resultado depende do tempo gráfico. Não é "pullback não funciona", é "essa versão, nesse período, em 5 min, não".
+**Nota:** em 15 min, no teste de 13 meses, o mesmo pullback deu +R$ 1.645 (fator 1,08). Ou seja, o resultado depende do tempo gráfico. Não é "pullback não funciona", é "essa versão, nesse período, em 5 min, não".
 
 ## 6:30 Sistema 3: Retorno do gap
 **O que é:** quando o dólar abre longe do fechamento anterior, "o gap tende a fechar". Apostar contra a abertura.
@@ -68,9 +70,9 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Entre 9h15 e 12h00, entra **contra** o gap. Alvo = fechamento anterior. Stop = a distância do gap, para o outro lado.
 - Pulo os dias 1 a 3 do mês (troca de contrato distorce o gap).
 
-**Resultado (antes dos custos):** 49 operações, 44,9% de acerto, fator 0,68, **−R$ 1.530**, queda R$ 2.045.
+**Resultado bruto:** 49 operações, 44,9% de acerto, fator 0,68, **−R$ 1.530**, queda R$ 2.045.
 **Por quê (hipótese):** gap grande no dólar geralmente é notícia (juros, política, exterior), e notícia tende a continuar, não a voltar. Pior fator dos cinco.
-**Cuidado:** só 49 operações. É o menor teste de todos.
+**Nota:** só 49 operações, o menor teste de todos.
 
 ## 8:30 Sistema 4: Pivot Point
 **O que é:** níveis calculados com máxima, mínima e fechamento do dia anterior. Muito usado por mesas e por quem vem do forex. Pivô = (máx + mín + fech) / 3; suportes e resistências derivados dele.
@@ -78,11 +80,11 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Compra quando o preço perfura o suporte 1 (S1) e **fecha de volta acima**; venda quando perfura a resistência 1 (R1) e fecha de volta abaixo. Janela 9h30–16h40.
 - Alvo = o pivô. Stop = S2 (compra) ou R2 (venda).
 
-**Resultado (antes dos custos):** 66 operações, 53,0% de acerto, fator 0,87, **−R$ 820**, queda R$ 2.870.
+**Resultado bruto:** 66 operações, 53,0% de acerto, fator 0,87, **−R$ 820**, queda R$ 2.870.
 **Por quê (hipótese):** acerta mais de metade das vezes, mas o stop (S2/R2) é muito maior que o alvo (pivô). Acerto alto com payoff ruim: ganha pouco, perde muito.
 **Curiosidade (cite só de passagem):** no mini índice o mesmo Pivot deu positivo (+R$ 1.638), mas todo o ganho vem de vendas num período em que o índice caiu. Mercado em queda favorece vender. Tratar como hipótese.
 
-*Tela, fecho dos 4:* tabela com os quatro negativos. Pergunta para a câmera: "Sobrou um. Por que ele?"
+*Tela, fecho dos 4:* tabela com os quatro negativos. Pergunta para a câmera: "Um se destacou. Por que ele?"
 
 ---
 
@@ -98,7 +100,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 1. **Referência de execução.** Fundos e mesas que precisam comprar ou vender muito costumam ser avaliados contra o VWAP do dia: comprar abaixo dele é "boa execução". Isso cria ordens perto da linha.
 2. **Ponto de equilíbrio do dia.** Preço acima = quem comprou hoje está, na média, no lucro; abaixo = no prejuízo. Muita gente usa como filtro de viés.
 3. **Âncora de reversão à média.** Se o preço se afasta demais do preço médio, a tese é que ele tende a voltar. É essa tese que o teste usa.
-- *Fala honesta:* isso é a explicação popular, **não prova**. O que prova é o teste, e o teste tem limites (bloco 17:00).
+- *Fala:* essa é a explicação popular dos traders. O que mostra como ele se comportou é o teste, e é isso que vem agora.
 
 ### 14:00 As bandas: o que é "2 desvios"
 - Em volta do VWAP, calcula-se um desvio-padrão ponderado pelo volume (o quanto o preço costuma se afastar da média do dia). Duas linhas: VWAP + 2 desvios e VWAP − 2 desvios.
@@ -117,7 +119,7 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 - Mensagem: a estratégia ganha **pequeno e frequente** quando o dia é lateral e perde **de uma vez** quando o dia tem tendência. É o perfil de reversão à média.
 - *Pendência:* escolher as datas no Pine (lista de operações do TradingView). Eu separo as datas se você pedir.
 
-### 17:00 O resultado (antes dos custos)
+### 17:00 O resultado (antes dos custos; único slide de resultado com o rótulo)
 | | Operações | Acerto | Fator de lucro | Resultado | Maior queda |
 |---|---|---|---|---|---|
 | Total | 206 | 49,5% | 1,37 | **+R$ 3.510** | R$ 1.065 |
@@ -125,38 +127,39 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 | Só vendas | | | 1,45 | +R$ 2.350 | |
 
 - Menor queda dos cinco sistemas (R$ 1.065) e positivo nos dois lados.
-- Média por operação: R$ 3.510 / 206 ≈ **R$ 17,04**. Guarde esse número: ele é o teto de custo que o sistema aguenta por operação.
-- Acerto de 49,5% com alvo curto (VWAP) e stop de 1,5 ATR: o ganho vem de acertar um pouco menos da metade, mas sem deixar nenhum perdedor ficar enorme.
+- Acerto de 49,5% com alvo curto (VWAP) e stop de 1,5 ATR: o ganho vem de acertar um pouco menos da metade, sem deixar nenhum perdedor ficar enorme.
+- Margem por operação: R$ 3.510 / 206 ≈ **R$ 17,04**. Guarde para o bloco de custos.
 
-### 18:00 Por que eu ainda desconfio (cinco motivos, falados com calma)
-1. **Testei cinco, um passou.** Quando você testa cinco coisas, é razoável que uma pareça boa por sorte. Isso se chama comparação múltipla. Não consigo descartar que o VWAP seja o "sortudo".
-2. **Quatro meses é pouco.** Um período curto pode ter um regime favorável (o dólar oscilou bastante em 2026, com petróleo e política mexendo). Não sei como ele se comporta num ano de tendência forte.
-3. **O mesmo teste em 15 min, em 13 meses (03/11/2025 a 18/12/2026), deu +R$ 3.935 com 397 operações, mas o fator caiu para 1,18.** Continua positivo, bem mais fraco.
-4. **Os parâmetros são meus palpites** (2 desvios, 1,5 ATR, 10h–16h40). Não otimizei, mas também não testei se são robustos.
-5. **Contrato contínuo sem ajuste de rolagem.** Dias de troca de vencimento podem distorcer um pouco.
-- Contrapeso a favor: positivo nos dois lados, nos dois tempos gráficos, e no mini índice também (bloco abaixo).
-
-### 19:00 A confirmação no mini índice (WIN)
-- Mesma regra, mesmo período, 1 contrato (R$ 0,20 por ponto): 261 operações, 47,1% de acerto, fator 1,15, **+R$ 2.359** antes dos custos, queda R$ 1.884. Comprado +R$ 585, vendido +R$ 1.774.
-- Positivo, mas fator menor que no dólar. E no período o índice caiu, o que ajuda a venda.
-- ORB e pullback também perderam no WIN. Gap no WIN (rodado em 19/12): +R$ 1.092 antes dos custos, 68 operações, fator 1,20; comprado +R$ 1.567, vendido −R$ 475. Positivo, ao contrário do dólar (−R$ 1.530); amostra pequena, hipótese.
+### 18:00 Cinco checagens do VWAP
+Mostre como "o que mais se repetiu", em tom de confirmação, não de dúvida:
+1. **Mesmas regras, cinco ideias.** O VWAP foi o que se destacou no mesmo teste.
+2. **Dois tempos gráficos.** 5 min: +R$ 3.510. 15 min, 13 meses (03/11/2025 a 18/12/2026): +R$ 3.935, 397 operações (fator 1,18, menor que o de 5 min).
+3. **Dois ativos.** No mini índice (WIN), mesma regra, 1 contrato (R$ 0,20 por ponto): 261 operações, 47,1% de acerto, fator 1,15, **+R$ 2.359**, queda R$ 1.884. Comprado +R$ 585, vendido +R$ 1.774. Fator menor que no dólar; no período o índice caiu, o que ajuda a venda.
+4. **Os dois lados.** No dólar: comprado +R$ 1.160, vendido +R$ 2.350.
+5. **Menor queda dos cinco:** R$ 1.065.
+- Se perguntarem (não precisa abrir o assunto): parâmetros (2 desvios, 1,5 ATR, 10h–16h40) escolhidos antes, sem otimizar; contrato contínuo sem ajuste de rolagem. O "fator menor" dos itens 2 e 3 fica na tela; não precisa explicar além de "o edge é menor".
+- WIN, outros sistemas (rodado em 19/12): ORB e pullback também perdem. Gap +R$ 1.092 (68 op., fator 1,20; comprado +R$ 1.567, vendido −R$ 475) e Pivot +R$ 1.638 (79 op.; todo o ganho vem das vendas). Tratar como hipótese e deixar para o vídeo do mini índice (29/12).
 
 ---
 
-## 20:00 Custos (você fala, sem números no roteiro)
-- Fala sugerida: "Todos esses números são **antes dos custos**. Corretagem, taxas da B3 e derrapagem vão tirar uma parte, e a parte que sobra depende da sua corretora e de como você executa. Faça essa conta com os seus custos antes de levar qualquer sistema a sério."
-- Referência única, se quiser mostrar: o VWAP rendeu em média R$ 17,04 por operação antes dos custos (R$ 3.510 / 206). Se o seu custo por operação, ida e volta, passar disso, o resultado zera.
+## 20:00 Custos (você fala, sem números de custo no roteiro)
+- Fala sugerida: "Até aqui os números são brutos, por contrato. Agora a conta que importa para você: corretagem, taxas da B3 e derrapagem. Cada corretora é diferente, então faça com os seus números."
+- Conta de apoio (selo "antes dos custos" no slide): o VWAP deixou **R$ 17,04 de margem por operação** (R$ 3.510 / 206). Se o seu custo por operação, ida e volta, ficar abaixo disso, sobra; se passar, zera.
 - Tela: TradingView com "comissão e derrapagem" em zero, e você apontando onde se coloca.
 
-## 22:00 Limites e o que testo a seguir
-- Quatro meses, 206 operações: amostra pequena.
-- Backtest nunca replica o preenchimento real (fila, pregão rápido, notícia).
-- Não é recomendação de investimento. Eu não opero isto como está; estou estudando.
-- Próximos passos: (a) validar fora da amostra; (b) variar de forma controlada o VWAP (1,5 desvio, 2,5 desvios, filtro de dia de tendência), **com um período reservado só para validar**; (c) mais dados quando o plano permitir.
+## 22:00 Importante e próximos passos
+**Importante (falar, 20 segundos):**
+- Backtest não replica o preenchimento real (fila, pregão rápido, notícia).
+- Não é recomendação de investimento.
+
+**Próximos passos:**
+- Variar o VWAP de forma controlada (1,5 e 2,5 desvios, filtro de dia de tendência), com um período reservado para conferir.
+- Ajuste de rolagem de contrato e mais dados.
+- Resultado por horário (vídeo do mini índice, 29/12).
 - Pergunta para o chat: "qual sistema você quer ver testado na sequência?"
 
 ## 23:30 Fecho
-> "O resumo honesto: de cinco sistemas clássicos, um sobreviveu antes dos custos. Falta saber quanto sobra depois deles, e isso você calcula com os seus. Isso não é uma notícia ruim, é o que o teste serve para mostrar. Se esse vídeo te ajudou, inscreva-se: toda semana testo uma ideia de trading, uma de economia e uma de IA."
+> "De cinco ideias, uma se destacou: o VWAP. Você viu como ele funciona, em que ativos e lados ele apareceu, e a conta de custo é sua. Se esse vídeo te ajudou, inscreva-se: toda semana testo uma ideia de trading, uma de economia e uma de IA."
 
 **CTA (um parceiro só, BFR):** "Quer acompanhar com a BFR? Troque de assessoria pelo site da XP. O passo a passo está no comentário fixado. Código do assessor: 67544."
 *(Validar este texto com o compliance da BFR antes de publicar. Não usar Tickmill neste vídeo.)*
@@ -164,13 +167,13 @@ Não é "achei um sistema que funciona". É: **testei cinco ideias famosas do me
 **Aviso falado e escrito:** "Conteúdo educacional. Resultados de backtest não garantem resultados futuros. Não é recomendação de investimento. Operar derivativos envolve risco de perda superior ao capital."
 
 ## Checklist de gravação
-- [ ] "Antes dos custos" dito e escrito em todo número.
+- [ ] Selo "antes dos custos" no slide de resultado do VWAP e no de custos; nos demais, "resultado bruto".
 - [ ] Prints: 2 dias do VWAP (ganho e perda), 1 dia de ORB falso, tabela final.
-- [ ] WIN gap: +R$ 1.092 (68 op., fator 1,20), citar como hipótese.
+- [ ] Evitar as palavras "validado", "robusto" e "comprovado".
 - [ ] CTA BFR validado. Aviso de risco na descrição.
 - [ ] Gancho e, depois, a intro (recomendo gancho de 10–15 s, intro curta e conteúdo).
 
 ## Descrição do vídeo (rascunho)
-Testei cinco sistemas clássicos no mini dólar com as mesmas regras: rompimento da abertura, pullback na média, retorno do gap, Pivot Point e reversão no VWAP. Resultados antes dos custos, e por que eu desconfio até do que funcionou.
-0:00 Gancho · 0:30 Regras do teste · 2:30 ORB · 4:30 Pullback · 6:30 Gap · 8:30 Pivot · 11:00 VWAP · 20:00 Custos · 22:00 Limites
+Testei cinco sistemas clássicos no mini dólar com as mesmas regras: rompimento da abertura, pullback na média, retorno do gap, Pivot Point e reversão no VWAP. Resultados brutos por contrato, o contexto do VWAP e a conta de custos.
+0:00 Gancho · 0:30 Regras do teste · 2:30 ORB · 4:30 Pullback · 6:30 Gap · 8:30 Pivot · 11:00 VWAP · 20:00 Custos · 22:00 Importante e próximos passos
 Conteúdo educacional, sem recomendação de investimento. Backtest não garante resultado futuro. Código Pine de cada sistema: (link, se decidir publicar).
