@@ -30,5 +30,5 @@ Leitura: 15,00% → 13,75%, **cinco cortes de 0,25 ponto** (−1,25 ponto), depo
 - **Dólar/real:** as barras de fim de 2025 têm sessões de poucos negócios (31/12 e 1/1 com preço idêntico, 5,4770). Usei esse nível como fechamento de 2025. Outra fonte (Banco Central, PTAX) pode dar um número ligeiramente diferente.
 - **18/12 pode ainda estar em formação** em alguns ativos; Bitcoin é 24 h, então usei o fechamento diário de 18/12 (19/12 parcial: US$ 47.180).
 - **Dólar:** a variação no ano é pequena (+3,7%), mas a trajetória foi irregular; se quiser mostrar máxima/mínima do ano, peço outra consulta.
-- **DXY:** +8,3% no ano. Mensagem relevante: o dólar global ficou **mais forte** em 2026 (o contrário do movimento de 2025 em muitos períodos). Confirmar com segunda fonte antes de afirmar.
+- **DXY:** +8,3% no ano. Mensagem relevante: o dólar global ficou **mais forte** em 2026. Confirmar com segunda fonte antes de afirmar.
 - Nenhum número deste arquivo foi usado em vídeo ainda; o vídeo de 23/12 ganhou o recorte "Brasil 2027" e pode usar estes dados como contexto.
